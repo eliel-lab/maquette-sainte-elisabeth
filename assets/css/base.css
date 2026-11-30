@@ -8,7 +8,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-padding-top: calc(var(--top-h, var(--header-h)) + 64px);
 }
 
 body {

@@ -29,7 +29,7 @@
   }
 
   function header() {
-    return '<div class="demo-bar" role="note"><strong>Maquette de démonstration non officielle</strong> — ce site n\'est ni administré ni validé par la paroisse. ' +
+    return '<div class="demo-bar" role="note"><strong>Maquette de démonstration non officielle</strong><span class="demo-bar__more"> — ce site n\'est ni administré ni validé par la paroisse.</span> ' +
       '<a href="proposition.html">En savoir plus</a></div>' +
       '<header class="site-header" id="top"><div class="container header-inner">' + brand() +
       '<nav class="main-nav" aria-label="Navigation principale"><ul>' + navLinks() + "</ul></nav>" +
@@ -113,6 +113,13 @@
     window.addEventListener("resize", function () {
       if (window.innerWidth >= 1180 && panel.classList.contains("is-open")) close();
     });
+
+    /* Hauteur réelle du bloc du haut (bandeau + en-tête), pour caler la barre de sections */
+    var topBlock = SE.$("#site-header");
+    var setTopH = function () { document.documentElement.style.setProperty("--top-h", topBlock.offsetHeight + "px"); };
+    setTopH();
+    window.addEventListener("resize", setTopH);
+    if ("ResizeObserver" in window) new ResizeObserver(setTopH).observe(topBlock);
 
     var onScroll = function () { headerEl.classList.toggle("is-scrolled", window.scrollY > 8); };
     onScroll();

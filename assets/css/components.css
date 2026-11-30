@@ -16,11 +16,19 @@
 .demo-bar a { color: var(--gold-300); }
 
 /* --- En-tête -------------------------------------------------------------- */
-.site-header {
-  overflow-x: clip;
+/* Bandeau + en-tête : un seul bloc fixé en haut, qui ne bouge jamais */
+#site-header {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 70;
+}
+.demo-bar__more { display: none; }
+@media (max-width: 759px) { .demo-bar { font-size: 0.72rem; padding: 0.4rem 0.75rem; } }
+@media (min-width: 760px) { .demo-bar__more { display: inline; } }
+
+.site-header {
+  overflow-x: clip;
+  position: relative;
   background: rgba(251, 248, 241, 0.92);
   backdrop-filter: saturate(140%) blur(10px);
   -webkit-backdrop-filter: saturate(140%) blur(10px);
