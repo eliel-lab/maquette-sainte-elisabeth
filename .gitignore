@@ -6,3 +6,5 @@ Thumbs.db
 
 # Documents privés (tarifs) : ne jamais publier
 docs/fiche-technique-estimation.*
+livrables/
+Livrables-*.zip
