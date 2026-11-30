@@ -3,3 +3,6 @@ node_modules/
 Thumbs.db
 .claude/settings.local.json
 .claude/
+
+# Documents privés (tarifs) : ne jamais publier
+docs/fiche-technique-estimation.*
