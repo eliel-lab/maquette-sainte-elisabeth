@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paroisse Sainte-Élisabeth de Yopougon Ananeraie — Maquette de démonstration</title>
+  <meta name="description" content="Maquette non officielle du futur site web de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie (Diocèse de Yopougon, Abidjan).">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1a2a17">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div id="site-header"></div>
+  <noscript><p class="notice" style="margin:1rem">Activez JavaScript pour afficher la navigation et les contenus dynamiques.</p></noscript>
+
+  <main id="contenu">
+    <!-- 1-5. Héros : identité, couverture, slogan, découverte -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__art">
+        <img src="assets/img/visitation-albertinelli.jpg" alt="La Visitation : sainte Élisabeth, en robe verte et voile blanc, embrasse la Vierge Marie" width="1199" height="1899" fetchpriority="high">
+      </div>
+      <p class="art-credit">Mariotto Albertinelli, <em>La Visitation</em>, 1503 — Galerie des Offices, Florence (domaine public)</p>
+      <div class="container hero__content">
+        <span class="eyebrow hero__kicker">Diocèse de Yopougon · Abidjan</span>
+        <h1 id="hero-title">Paroisse <em>Sainte-Élisabeth</em> de Yopougon Ananeraie</h1>
+        <p class="hero__slogan" id="hero-slogan"></p>
+        <div class="btn-row">
+          <a class="btn btn--gold" href="paroisse.html">Découvrir la paroisse <span data-icon="arrowRight"></span></a>
+          <a class="btn btn--light" href="horaires.html">Horaires des messes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Accès rapide aux horaires -->
+    <div class="container quick-times">
+      <div class="quick-times__inner" id="quick-times"></div>
+    </div>
+
+    <!-- 5 & 8. Bienvenue + présentation -->
+    <section class="section" aria-labelledby="welcome-title">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">Bienvenue</span>
+          <h2 id="welcome-title" class="visually-hidden">Message de bienvenue</h2>
+          <p class="welcome__quote">Bienvenue dans notre communauté de foi.</p>
+          <p class="lead">La Paroisse Sainte-Élisabeth de Yopougon Ananeraie est une communauté réunie autour du Christ, de la prière, de la fraternité et du service. Découvrez notre vie paroissiale, nos célébrations et les différentes activités qui nous unissent.</p>
+          <p class="editorial-note">Texte proposé à titre éditorial — à valider par le curé.</p>
+          <div class="pillars" id="pillars"></div>
+          <div class="btn-row mt-6">
+            <a class="btn btn--primary" href="paroisse.html">Notre paroisse</a>
+            <a class="btn btn--ghost" href="paroisse.html#histoire">Notre histoire</a>
+          </div>
+        </div>
+        <div class="stack-photos reveal" id="welcome-photos"></div>
+      </div>
+    </section>
+
+    <!-- 9. Actualités récentes -->
+    <section class="section section--ivory2" aria-labelledby="news-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow">Actualités</span>
+            <h2 id="news-title">La vie de la communauté</h2>
+          </div>
+          <a class="link-arrow" href="actualites.html">Toutes les actualités <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="grid grid--3" id="home-news"></div>
+      </div>
+    </section>
+
+    <!-- 10. Prochains événements -->
+    <section class="section" aria-labelledby="events-title">
+      <div class="container split split--wide-left">
+        <div class="reveal">
+          <span class="eyebrow">Agenda</span>
+          <h2 id="events-title">Prochains rendez-vous</h2>
+          <p class="lead">Célébrations, retraites, rencontres des mouvements : l'agenda permet à chacun de s'organiser et de participer.</p>
+          <div class="notice"><span data-icon="info"></span><p>Les événements affichés sont des <strong>exemples fictifs</strong>. Le calendrier réel sera fourni par la paroisse.</p></div>
+          <a class="btn btn--ghost mt-6" href="actualites.html#agenda">Voir le calendrier</a>
+        </div>
+        <div class="event-list" id="home-events"></div>
+      </div>
+    </section>
+
+    <!-- 11. Mouvements -->
+    <section class="section section--green" aria-labelledby="mov-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow">Vie paroissiale</span>
+            <h2 id="mov-title">Des mouvements pour chaque âge et chaque appel</h2>
+            <p>Évangélisation, jeunesse, prière, liturgie, communautés de quartier : chacun peut trouver sa place.</p>
+          </div>
+          <a class="btn btn--light" href="mouvements.html">Tous les mouvements</a>
+        </div>
+        <div class="movement-chip-list reveal" id="home-movements"></div>
+      </div>
+    </section>
+
+    <!-- 12. Sainte Élisabeth -->
+    <section class="section section--green" style="padding-top:0" aria-labelledby="patron-title">
+      <div class="container patron-feature">
+        <figure class="patron-feature__art reveal">
+          <img src="assets/img/visitation-albertinelli.jpg" alt="Sainte Élisabeth accueillant la Vierge Marie lors de la Visitation" width="1199" height="1899" loading="lazy">
+        </figure>
+        <div class="reveal">
+          <span class="eyebrow">Notre sainte patronne</span>
+          <h2 id="patron-title">Sainte Élisabeth, mère de Jean-Baptiste</h2>
+          <p>Parente de la Vierge Marie, elle l'accueillit lors de la Visitation et reconnut en elle « la mère de mon Seigneur ». Femme de foi et d'espérance, elle nous apprend que rien n'est impossible à Dieu.</p>
+          <blockquote>« Rien n'est impossible à Dieu. »<cite>Évangile selon saint Luc 1, 37</cite></blockquote>
+          <a class="btn btn--gold" href="sainte-elisabeth.html">Découvrir son histoire</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Galerie -->
+    <section class="section" aria-labelledby="gal-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow">Galerie</span>
+            <h2 id="gal-title">Moments de communauté</h2>
+            <p>Les illustrations seront remplacées par des photographies autorisées par la paroisse.</p>
+          </div>
+          <a class="link-arrow" href="galerie.html">Ouvrir la galerie <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="gallery-grid gallery-grid--home" id="home-gallery"></div>
+      </div>
+    </section>
+
+    <!-- 14. Contact et localisation -->
+    <section class="section section--beige" aria-labelledby="contact-title">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">Nous trouver</span>
+          <h2 id="contact-title">Contact et localisation</h2>
+          <ul class="contact-list" id="home-contact"></ul>
+          <a class="btn btn--primary mt-6" href="contact.html">Nous écrire</a>
+        </div>
+        <div class="reveal">
+          <div class="map-frame map-frame--short" id="home-map"></div>
+          <p class="editorial-note" style="margin-top:.6rem">Position approximative issue de la recherche cartographique — coordonnées exactes à confirmer.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/art.js"></script>
+  <script src="assets/js/content/site.js"></script>
+  <script src="assets/js/content/horaires.js"></script>
+  <script src="assets/js/content/paroisse.js"></script>
+  <script src="assets/js/content/actualites.js"></script>
+  <script src="assets/js/content/mouvements.js"></script>
+  <script src="assets/js/content/galerie.js"></script>
+  <script src="assets/js/content/patronne.js"></script>
+  <script src="assets/js/components/layout.js"></script>
+  <script src="assets/js/components/cards.js"></script>
+  <script src="assets/js/components/gallery.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>

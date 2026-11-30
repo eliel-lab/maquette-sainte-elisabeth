@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actualités et annonces — Paroisse Sainte-Élisabeth (maquette)</title>
+  <meta name="description" content="Annonces, événements, retraites, pèlerinages et agenda de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1a2a17">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div id="site-header"></div>
+
+  <main id="contenu">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Actualités</nav>
+        <h1>Actualités et annonces</h1>
+        <p>Annonces paroissiales, célébrations, retraites, pèlerinages et activités des mouvements.</p>
+      </div>
+    </header>
+
+    <nav class="subnav" aria-label="Sections de la page">
+      <div class="container"><ul>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+      </ul></div>
+    </nav>
+
+    <section class="section" id="publications" aria-labelledby="pub-title">
+      <div class="container">
+        <h2 id="pub-title" class="visually-hidden">Publications</h2>
+        <div class="notice notice--info reveal" style="margin-bottom:var(--space-6)">
+          <span data-icon="info"></span>
+          <p>Les articles marqués <span class="source-tag">Sourcé</span> résument des faits publiés par la presse (lien vers la source). Ceux marqués <span class="demo-tag">Contenu fictif</span> servent uniquement à la démonstration.</p>
+        </div>
+        <div id="featured"></div>
+        <div class="chips" id="news-filters" aria-label="Filtrer par catégorie"></div>
+        <div class="grid grid--3" id="news"></div>
+        <p class="center mt-6" id="news-empty" hidden>Aucune publication dans cette catégorie pour le moment.</p>
+      </div>
+    </section>
+
+    <section class="section section--ivory2" id="agenda" aria-labelledby="agenda-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Agenda</span>
+          <h2 id="agenda-title">Calendrier paroissial</h2>
+          <p>Naviguez de mois en mois et touchez une date marquée pour afficher les activités. Les événements actuels sont des exemples fictifs.</p>
+        </div>
+        <div class="split" style="align-items:start">
+          <div class="reveal" id="calendar"></div>
+          <div class="event-list" id="events"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/art.js"></script>
+  <script src="assets/js/content/site.js"></script>
+  <script src="assets/js/content/actualites.js"></script>
+  <script src="assets/js/components/layout.js"></script>
+  <script src="assets/js/components/cards.js"></script>
+  <script src="assets/js/components/gallery.js"></script>
+  <script src="assets/js/components/calendar.js"></script>
+  <script src="assets/js/pages/actualites.js"></script>
+</body>
+</html>

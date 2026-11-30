@@ -1,0 +1,40 @@
+/* Petit serveur statique local, sans dépendance (Node.js ≥ 18).
+   Usage : node tools/serve.js [port]   → http://localhost:5500 */
+"use strict";
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+
+const root = path.resolve(__dirname, "..");
+const port = Number(process.argv[2]) || 5500;
+const types = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
+  ".json": "application/json; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8"
+};
+
+http.createServer((req, res) => {
+  let urlPath = decodeURIComponent(req.url.split("?")[0]);
+  if (urlPath.endsWith("/")) urlPath += "index.html";
+  const file = path.join(root, urlPath);
+  if (!file.startsWith(root)) { res.writeHead(403); return res.end("Interdit"); }
+  fs.readFile(file, (err, data) => {
+    if (err) {
+      fs.readFile(path.join(root, "404.html"), (e2, page) => {
+        res.writeHead(404, { "Content-Type": types[".html"] });
+        res.end(e2 ? "Page introuvable" : page);
+      });
+      return;
+    }
+    res.writeHead(200, { "Content-Type": types[path.extname(file).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-cache" });
+    res.end(data);
+  });
+}).listen(port, () => console.log(`Maquette disponible sur http://localhost:${port}`));
