@@ -1,0 +1,22 @@
+# Vérification automatique à chaque envoi sur GitHub :
+# calcul du temps liturgique, cohérence des contenus, structure et liens des pages publiées.
+# Si un test échoue, GitHub l'indique (croix rouge) sur l'envoi concerné.
+name: Vérification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: node --test

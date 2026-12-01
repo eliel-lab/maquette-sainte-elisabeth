@@ -59,7 +59,7 @@
       var iso = day.getAttribute("data-date");
       panel.innerHTML = "<h4>" + SE.formatDate(iso) + "</h4>" +
         byDate[iso].map(function (ev) {
-          return '<div style="margin-bottom:.5rem"><strong>' + SE.esc(ev.title) + "</strong><br><small>Horaire : " + SE.val(ev.time) + " · Lieu : " + SE.val(ev.place) + "</small> " + SE.ui.kindTag(ev) + "</div>";
+          return '<div class="calendar__event"><strong>' + SE.esc(ev.title) + "</strong><br><small>Horaire : " + SE.val(ev.time) + " ; lieu : " + SE.val(ev.place) + "</small> " + SE.ui.kindTag(ev) + "</div>";
         }).join("");
     });
 

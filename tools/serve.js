@@ -9,6 +9,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { expand } = require("./includes");
 
 const root = path.resolve(__dirname, "..");
 const types = {
@@ -47,6 +48,15 @@ function createServer() {
           res.end(e2 ? "Page introuvable" : page);
         });
         return;
+      }
+      /* Modèles : on remplace les lignes <!--#include … --> par les blocs communs */
+      if (urlPath.startsWith("/__src/") && file.endsWith(".html")) {
+        try {
+          data = expand(data.toString("utf8"), path.basename(file));
+        } catch (e) {
+          res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+          return res.end(e.message);
+        }
       }
       res.writeHead(200, { "Content-Type": types[path.extname(file).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-cache" });
       res.end(data);

@@ -515,3 +515,4 @@ body.nav-open { overflow: hidden; }
   color: var(--on-green-2);
 }
 .site-footer .tbc { color: var(--on-green-2); border-color: var(--on-green-2); }
+.field--check .field__error { grid-column: 2; }

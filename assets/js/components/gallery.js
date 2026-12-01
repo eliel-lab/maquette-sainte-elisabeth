@@ -15,7 +15,7 @@
 
   SE.ui.galleryItems = function (items) {
     return items.map(function (it, i) {
-      return '<button type="button" class="gallery-item reveal" data-index="' + i + '" data-category="' + SE.esc(it.category) + '" aria-label="Agrandir : ' + SE.esc(it.title) + '">' +
+      return '<button type="button" class="gallery-item" data-index="' + i + '" data-category="' + SE.esc(it.category) + '" aria-label="Agrandir : ' + SE.esc(it.title) + '">' +
         media(it) +
         '<span class="gallery-item__cap"><small>' + SE.esc(it.category) + "</small>" + SE.esc(it.title) + "</span></button>";
     }).join("");

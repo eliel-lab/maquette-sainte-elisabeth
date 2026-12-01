@@ -9,7 +9,7 @@
     }).join(""));
 
     SE.render("#identity-photo", SE.art.slot("eglise", "dusk", "Façade de l'église", "") +
-      '<p class="editorial-note" style="margin-top:.6rem">Emplacement prévu pour une photographie de l\'église.</p>');
+      '<p class="editorial-note mt-2">Emplacement prévu pour une photographie de l\'église.</p>');
 
     /* Mission et vision : deux textes côte à côte, sans cartes */
     SE.render("#mission-cards", [p.mission, p.vision].map(function (m) {

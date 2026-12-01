@@ -1,33 +1,10 @@
 <!doctype html>
 <html lang="fr" class="no-js">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Notre paroisse — Sainte-Élisabeth de Yopougon Ananeraie (maquette)</title>
-  <meta name="description" content="Identité, mission, histoire et organisation de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle.">
-  <meta name="robots" content="noindex, nofollow">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="Paroisse Sainte-Élisabeth (maquette)">
-  <meta property="og:title" content="Notre paroisse — Sainte-Élisabeth de Yopougon Ananeraie (maquette)">
-  <meta property="og:description" content="Identité, mission, histoire et organisation de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle.">
-  <meta property="og:url" content="https://eliel-lab.github.io/maquette-sainte-elisabeth/paroisse.html">
-  <meta property="og:image" content="https://eliel-lab.github.io/maquette-sainte-elisabeth/assets/img/visitation-640.jpg">
-  <meta property="og:image:alt" content="La Visitation : sainte Élisabeth embrasse la Vierge Marie (M. Albertinelli, 1503)">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1a2a17">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
+  <!--#include head title="Notre paroisse — Sainte-Élisabeth de Yopougon Ananeraie (maquette)" description="Identité, mission, histoire et organisation de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle." -->
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-  <div id="site-header"></div>
+  <!--#include body-start -->
 
   <main id="contenu">
     <header class="page-hero">
@@ -50,13 +27,13 @@
     </nav>
 
     <section class="section" id="identite" aria-labelledby="id-title">
-      <div class="container split split--wide-left" style="align-items:start">
-        <div class="reveal">
+      <div class="container split split--wide-left">
+        <div>
           <h2 id="id-title">Une paroisse du diocèse de Yopougon</h2>
           <p class="lead">La Paroisse Sainte-Élisabeth fait partie du diocèse de Yopougon, érigé en 1982, à l'ouest d'Abidjan. Elle rassemble les fidèles du quartier Ananeraie et de ses environs.</p>
           <dl class="facts" id="facts"></dl>
         </div>
-        <div class="reveal" id="identity-photo"></div>
+        <div id="identity-photo"></div>
       </div>
     </section>
 
@@ -77,7 +54,7 @@
           <h2 id="hist-title">De la fondation à aujourd'hui</h2>
           <p>Cette page est prête à accueillir le récit historique de la paroisse. Les éléments non documentés publiquement sont signalés et seront complétés avec les archives paroissiales et le témoignage des anciens.</p>
         </div>
-        <div class="split" style="align-items:start">
+        <div class="split">
           <div class="prose" id="history-sections"></div>
           <div class="grid" id="archive-slots"></div>
         </div>
@@ -101,7 +78,7 @@
           <p>Les noms et photographies de l'équipe pastorale actuelle seront publiés uniquement après confirmation par la paroisse.</p>
         </div>
         <div id="team"></div>
-        <div class="card mt-6 reveal">
+        <div class="card mt-6">
           <h3>Anciens curés</h3>
           <p id="former-priests"></p>
         </div>
@@ -110,7 +87,7 @@
 
     <section class="section section--beige" id="communaute" aria-labelledby="com-title">
       <div class="container split">
-        <div class="reveal">
+        <div>
           <h2 id="com-title">Une famille de familles</h2>
           <p class="lead">Enfants, jeunes, familles, aînés, nouveaux arrivants : la paroisse est la maison de tous. Les mouvements, les chorales et les communautés de quartier permettent à chacun de s'engager selon ses dons.</p>
           <div class="btn-row">
@@ -118,20 +95,15 @@
             <a class="btn btn--ghost" href="contact.html">Nouvel arrivant ? Contactez-nous</a>
           </div>
         </div>
-        <div class="reveal" id="community-photo"></div>
+        <div id="community-photo"></div>
       </div>
     </section>
   </main>
 
-  <div id="site-footer"></div>
+  <!--#include body-end -->
 
-  <script src="assets/js/core/liturgie.js"></script>
-  <script src="assets/js/core/icons.js"></script>
-  <script src="assets/js/core/utils.js"></script>
-  <script src="assets/js/core/art.js"></script>
-  <script src="assets/js/content/site.js"></script>
+  <!--#include scripts-core -->
   <script src="assets/js/content/paroisse.js"></script>
-  <script src="assets/js/components/layout.js"></script>
   <script src="assets/js/pages/paroisse.js"></script>
 </body>
 </html>

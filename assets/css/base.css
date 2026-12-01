@@ -139,13 +139,23 @@ strong, b { font-weight: 600; }
 .prose h3 { margin-top: var(--space-6); }
 .prose p, .prose li { color: var(--ink-2); }
 
+/* Utilitaires (remplacent les styles écrits dans le HTML) */
 .center { text-align: center; }
 .mt-0 { margin-top: 0; }
+.mt-2 { margin-top: 0.6rem; }
 .mt-6 { margin-top: var(--space-6); }
 .mb-0 { margin-bottom: 0; }
-
-/* Les blocs ne s'animent plus à l'apparition : une seule entrée, sur l'accueil */
-.reveal, .reveal.is-visible { opacity: 1; transform: none; }
+.mb-5 { margin-bottom: var(--space-5); }
+.mb-6 { margin-bottom: var(--space-6); }
+.pt-0 { padding-top: 0; }
+.pb-0 { padding-bottom: 0; }
+.self-end { align-self: end; }
+.break-all { word-break: break-all; }
+.title-sm { font-size: var(--fs-lg); }
+.title-md { font-size: var(--fs-xl); }
+.title-lg { font-size: var(--fs-2xl); }
+.closing-text { max-width: 60ch; margin: 0 auto var(--space-6); }
+.sticky-aside { position: sticky; top: calc(var(--top-h, var(--header-h)) + 24px); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -54,6 +54,10 @@ docs/
   ARCHITECTURE-ADMIN.md        Plan d'évolution vers le site administrable (phase 2)
 tools/serve.js                 Serveur local sans dépendance
 tools/build.js                 Génération des pages (pré-rendu)
+tools/includes.js              En-tête HTML et scripts communs, écrits une seule fois
+tests/                         Tests automatiques (node --test)
+assets/fonts/                  Polices hébergées sur le site (licence OFL jointe)
+.github/workflows/             Vérification automatique sur GitHub
 ```
 
 ### Pages générées à l'avance (référencement et aperçus de liens)
@@ -67,6 +71,20 @@ node tools/build.js
 ```
 
 Aucune dépendance n'est installée. Le navigateur est détecté automatiquement ; sinon, indiquez son chemin dans la variable `CHROME_PATH`. Pour prévisualiser un modèle sans régénérer : `http://localhost:5500/__src/index.html`.
+
+### Parties communes des pages
+
+Dans `templates/`, les lignes `<!--#include head title="…" description="…" -->`, `body-start`, `body-end` et `scripts-core` sont remplacées par les blocs définis **une seule fois** dans `tools/includes.js` (métadonnées, aperçus de partage, polices, feuilles de style, scripts communs). Pour changer une feuille de style ou ajouter une balise sur toutes les pages, on modifie ce seul fichier.
+
+### Tests
+
+```powershell
+node --test
+```
+
+Les tests vérifient le calcul du temps liturgique (sur plusieurs années), les outils (échappement du HTML, dates), la cohérence des contenus (sources des informations vérifiées, actualités fictives signalées, formats d'horaires) et chaque page publiée (titre unique, textes alternatifs des images, liens et ancres, aperçus de partage, aucune ressource chargée depuis Google). Ils tournent aussi automatiquement sur GitHub à chaque envoi (`.github/workflows/verification.yml`).
+
+**Avant de publier** : `node tools/build.js`, puis `node --test`.
 
 ### Modifier un contenu
 
@@ -116,7 +134,7 @@ Le fichier `.nojekyll` est déjà présent (publication telle quelle). Les pages
 
 ## Technologies
 
-HTML5, CSS3 (variables, grilles, `clamp()`), JavaScript natif (ES5+, sans framework ni dépendance), SVG. Polices : Literata (titres et texte, conçue pour la lecture) et Figtree (interface), via Google Fonts.
+HTML5, CSS3 (variables, grilles, `clamp()`), JavaScript natif (ES5+, sans framework ni dépendance), SVG. Polices : Literata (titres et texte, conçue pour la lecture) et Figtree (interface), hébergées sur le site (`assets/fonts/`, sous-ensembles latin, licence SIL OFL jointe) : aucune requête vers un service tiers.
 
 ## Accessibilité et qualité
 

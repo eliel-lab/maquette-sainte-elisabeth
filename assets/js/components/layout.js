@@ -69,7 +69,7 @@
       "<div><h4>Nous joindre</h4><ul>" +
       "<li>" + SE.esc(c.addressHint) + "</li>" +
       "<li>Tél. : " + (c.phone ? '<a href="tel:+225' + SE.esc(c.phone.replace(/\s/g, "")) + '">' + SE.esc(c.phone) + "</a>" : SE.tbc()) + "</li>" +
-      "<li>E-mail : " + (c.email ? "<a href=\"mailto:" + SE.esc(c.email) + "\" style=\"word-break:break-all\">" + SE.esc(c.email) + "</a>" : SE.tbc()) + "</li>" +
+      "<li>E-mail : " + (c.email ? "<a href=\"mailto:" + SE.esc(c.email) + "\" class=\"break-all\">" + SE.esc(c.email) + "</a>" : SE.tbc()) + "</li>" +
       '<li><a href="' + SE.esc(fb.url) + '" target="_blank" rel="noopener">Page Facebook officielle</a></li>' +
       '<li><a href="contact.html">Toutes les coordonnées</a></li></ul></div>' +
       "</div>" +
@@ -160,21 +160,6 @@
     });
   }
 
-  /* Apparition douce des blocs marqués .reveal */
-  SE.observeReveal = function (root) {
-    var items = SE.$$(".reveal:not(.is-visible)", root);
-    if (!("IntersectionObserver" in window)) {
-      items.forEach(function (el) { el.classList.add("is-visible"); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-  };
-
   /* Sous-navigation : surligne la section visible */
   SE.initSubnav = function () {
     var links = SE.$$(".subnav a");
@@ -208,10 +193,10 @@
   SE.ui.map = function (el, query) {
     if (!el) return;
     var q = encodeURIComponent(query);
-    el.innerHTML = '<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.5rem;background:linear-gradient(135deg,#ece2cf,#f6f1e6)">' +
+    el.innerHTML = '<div class="map-placeholder">' +
       '<div><div class="icon-badge">' + SE.icon("pin") + "</div>" +
-      '<p style="margin-bottom:1rem;color:#47524c">La carte Google Maps sera chargée à votre demande.</p>' +
-      '<div class="btn-row" style="justify-content:center"><button type="button" class="btn btn--primary btn--sm" data-load-map>Afficher la carte</button>' +
+      "<p>La carte Google Maps sera chargée à votre demande.</p>" +
+      '<div class="btn-row"><button type="button" class="btn btn--primary btn--sm" data-load-map>Afficher la carte</button>' +
       '<a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + q + '">Ouvrir dans Google Maps ' + SE.icon("external") + "</a></div></div></div>";
     el.querySelector("[data-load-map]").addEventListener("click", function () {
       el.innerHTML = '<iframe title="Carte : ' + SE.esc(query) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + q + '&output=embed"></iframe>';
@@ -226,7 +211,6 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     SE.hydrateIcons();
-    SE.observeReveal();
     SE.initSubnav();
   });
 })(window.SE);

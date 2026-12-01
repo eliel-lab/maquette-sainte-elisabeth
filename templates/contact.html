@@ -1,33 +1,10 @@
 <!doctype html>
 <html lang="fr" class="no-js">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact et localisation — Paroisse Sainte-Élisabeth (maquette)</title>
-  <meta name="description" content="Adresse, contacts, horaires du secrétariat et plan d'accès de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle.">
-  <meta name="robots" content="noindex, nofollow">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="Paroisse Sainte-Élisabeth (maquette)">
-  <meta property="og:title" content="Contact et localisation — Paroisse Sainte-Élisabeth (maquette)">
-  <meta property="og:description" content="Adresse, contacts, horaires du secrétariat et plan d'accès de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle.">
-  <meta property="og:url" content="https://eliel-lab.github.io/maquette-sainte-elisabeth/contact.html">
-  <meta property="og:image" content="https://eliel-lab.github.io/maquette-sainte-elisabeth/assets/img/visitation-640.jpg">
-  <meta property="og:image:alt" content="La Visitation : sainte Élisabeth embrasse la Vierge Marie (M. Albertinelli, 1503)">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1a2a17">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
+  <!--#include head title="Contact et localisation — Paroisse Sainte-Élisabeth (maquette)" description="Adresse, contacts, horaires du secrétariat et plan d'accès de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle." -->
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-  <div id="site-header"></div>
+  <!--#include body-start -->
 
   <main id="contenu">
     <header class="page-hero">
@@ -39,18 +16,18 @@
     </header>
 
     <section class="section">
-      <div class="container split" style="align-items:start">
-        <div class="reveal">
+      <div class="container split">
+        <div>
           <h2>Nous joindre</h2>
-          <div class="notice notice--info" style="margin-bottom:var(--space-5)">
+          <div class="notice notice--info mb-5">
             <span data-icon="info"></span>
             <p>Téléphone, e-mail et boîte postale proviennent de la page Facebook officielle de la paroisse. L'adresse précise, le WhatsApp et les horaires du secrétariat restent à confirmer.</p>
           </div>
           <ul class="contact-list" id="contact-list"></ul>
         </div>
 
-        <div class="card reveal">
-          <h2 style="font-size:var(--fs-xl)">Écrire à la paroisse</h2>
+        <div class="card">
+          <h2 class="title-md">Écrire à la paroisse</h2>
           <p>Formulaire de démonstration : <strong>aucun message n'est envoyé ni enregistré</strong> dans cette maquette.</p>
           <form class="form" id="contact-form" novalidate>
             <div class="form-row form-row--2">
@@ -87,7 +64,7 @@
             <div class="field field--check">
               <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent">
               <label for="f-consent">J'accepte que mes informations soient utilisées uniquement pour répondre à ma demande.</label>
-              <span class="field__error" id="e-consent" style="grid-column:2"></span>
+              <span class="field__error" id="e-consent"></span>
             </div>
             <!-- Champ piège anti-robots (sera vérifié côté serveur dans la version finale) -->
             <div class="visually-hidden" aria-hidden="true"><label for="f-website">Site web</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -104,19 +81,14 @@
           <h2>Venir à la paroisse</h2>
           <p>Quartier Ananeraie, commune de Yopougon, Abidjan. Position exacte à confirmer.</p>
         </div>
-        <div class="map-frame reveal" id="map"></div>
+        <div class="map-frame" id="map"></div>
       </div>
     </section>
   </main>
 
-  <div id="site-footer"></div>
+  <!--#include body-end -->
 
-  <script src="assets/js/core/liturgie.js"></script>
-  <script src="assets/js/core/icons.js"></script>
-  <script src="assets/js/core/utils.js"></script>
-  <script src="assets/js/core/art.js"></script>
-  <script src="assets/js/content/site.js"></script>
-  <script src="assets/js/components/layout.js"></script>
+  <!--#include scripts-core -->
   <script src="assets/js/pages/contact.js"></script>
 </body>
 </html>

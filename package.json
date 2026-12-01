@@ -1,0 +1,14 @@
+{
+  "name": "maquette-sainte-elisabeth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Maquette non officielle du site de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie",
+  "scripts": {
+    "serve": "node tools/serve.js",
+    "build": "node tools/build.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

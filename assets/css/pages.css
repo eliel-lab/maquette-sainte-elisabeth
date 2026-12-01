@@ -333,3 +333,12 @@
 /* Fonctionnalités (page « La proposition ») : texte posé sur un filet, pas des cartes */
 .flat-cards .card { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: var(--space-5) 0 0; }
 .flat-cards .icon-badge { background: none; width: auto; height: auto; color: var(--rubric); margin-bottom: 0.5rem; }
+
+/* Carte chargée à la demande */
+.map-placeholder { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; background: var(--paper-2); }
+.map-placeholder p { margin-bottom: 1rem; color: var(--ink-2); font-family: var(--font-ui); }
+.map-placeholder .btn-row { justify-content: center; }
+.map-placeholder .icon-badge { margin: 0 auto 0.75rem; background: var(--white); }
+
+/* Détail d'un jour dans le calendrier */
+.calendar__event { margin-bottom: 0.5rem; }

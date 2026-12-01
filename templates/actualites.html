@@ -1,33 +1,10 @@
 <!doctype html>
 <html lang="fr" class="no-js">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Actualités et annonces — Paroisse Sainte-Élisabeth (maquette)</title>
-  <meta name="description" content="Annonces, événements, retraites, pèlerinages et agenda de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle.">
-  <meta name="robots" content="noindex, nofollow">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="Paroisse Sainte-Élisabeth (maquette)">
-  <meta property="og:title" content="Actualités et annonces — Paroisse Sainte-Élisabeth (maquette)">
-  <meta property="og:description" content="Annonces, événements, retraites, pèlerinages et agenda de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle.">
-  <meta property="og:url" content="https://eliel-lab.github.io/maquette-sainte-elisabeth/actualites.html">
-  <meta property="og:image" content="https://eliel-lab.github.io/maquette-sainte-elisabeth/assets/img/visitation-640.jpg">
-  <meta property="og:image:alt" content="La Visitation : sainte Élisabeth embrasse la Vierge Marie (M. Albertinelli, 1503)">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1a2a17">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
+  <!--#include head title="Actualités et annonces — Paroisse Sainte-Élisabeth (maquette)" description="Annonces, événements, retraites, pèlerinages et agenda de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle." -->
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-  <div id="site-header"></div>
+  <!--#include body-start -->
 
   <main id="contenu">
     <header class="page-hero">
@@ -48,7 +25,7 @@
     <section class="section" id="publications" aria-labelledby="pub-title">
       <div class="container">
         <h2 id="pub-title" class="visually-hidden">Publications</h2>
-        <div class="notice notice--info reveal" style="margin-bottom:var(--space-6)">
+        <div class="notice notice--info mb-6">
           <span data-icon="info"></span>
           <p>Les articles marqués <span class="source-tag">Sourcé</span> résument des faits publiés par la presse (lien vers la source). Ceux marqués <span class="demo-tag">Contenu fictif</span> servent uniquement à la démonstration.</p>
         </div>
@@ -65,23 +42,18 @@
           <h2 id="agenda-title">Calendrier paroissial</h2>
           <p>Naviguez de mois en mois et touchez une date marquée pour afficher les activités. Les événements actuels sont des exemples fictifs.</p>
         </div>
-        <div class="split" style="align-items:start">
-          <div class="reveal" id="calendar"></div>
+        <div class="split">
+          <div id="calendar"></div>
           <div class="event-list" id="events"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <div id="site-footer"></div>
+  <!--#include body-end -->
 
-  <script src="assets/js/core/liturgie.js"></script>
-  <script src="assets/js/core/icons.js"></script>
-  <script src="assets/js/core/utils.js"></script>
-  <script src="assets/js/core/art.js"></script>
-  <script src="assets/js/content/site.js"></script>
+  <!--#include scripts-core -->
   <script src="assets/js/content/actualites.js"></script>
-  <script src="assets/js/components/layout.js"></script>
   <script src="assets/js/components/cards.js"></script>
   <script src="assets/js/components/gallery.js"></script>
   <script src="assets/js/components/calendar.js"></script>

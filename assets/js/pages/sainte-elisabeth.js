@@ -36,7 +36,6 @@
       panel.setAttribute("aria-labelledby", "tab-" + id);
       panel.innerHTML = render(p, data);
       if (fromUser) history.replaceState(null, "", "#" + id);
-      SE.observeReveal(panel);
     }
 
     var initial = window.location.hash.slice(1);
@@ -48,22 +47,22 @@
       /* Présentation */
       '<section class="section"><div class="container saint-hero">' +
       '<div><span class="rubric">' + SE.esc(p.subtitle) + "</span>" +
-      '<h2 style="font-size:var(--fs-2xl)">' + SE.esc(p.name) + "</h2>" +
+      '<h2 class="title-lg">' + SE.esc(p.name) + "</h2>" +
       '<p class="lead">' + SE.esc(p.intro) + "</p>" +
       '<dl class="saint-meta">' + p.meta.map(function (m) {
         return "<div><dt>" + SE.esc(m.label) + "</dt><dd>" + SE.esc(m.value) + "</dd></div>";
       }).join("") + "</dl></div>" +
       /* Le tableau est déjà en arrière-plan de l'en-tête : on ne le répète pas ici, on cite sa source */
       (p.image
-        ? '<p class="editorial-note" style="align-self:end">Illustration de l\'en-tête : ' + SE.esc(p.image.credit) + ".</p>"
-        : '<div class="saint-portrait">' + SE.art.saint(p.art) + "</div>") +
+        ? '<p class="editorial-note self-end">Illustration de l\'en-tête : ' + SE.esc(p.image.credit) + ".</p>"
+        : "") +
       "</div></section>" +
 
       /* Récit en chapitres */
       '<section class="section section--ivory2"><div class="container">' +
       '<div class="section-head"><h2>Le récit d\'une vie</h2></div>' +
       p.chapters.map(function (c, i) {
-        return '<article class="chapter reveal"><div><div class="chapter__num">' + String(i + 1).padStart(2, "0") + '</div><div class="chapter__label">' + SE.esc(c.label) + "</div></div>" +
+        return '<article class="chapter"><div><div class="chapter__num">' + String(i + 1).padStart(2, "0") + '</div><div class="chapter__label">' + SE.esc(c.label) + "</div></div>" +
           "<div><h2>" + SE.esc(c.title) + "</h2>" + c.text.map(function (t) { return "<p>" + SE.esc(t) + "</p>"; }).join("") + "</div></article>";
       }).join("") +
       "</div></section>" +
@@ -71,21 +70,21 @@
       /* Citation */
       '<section class="section section--tight"><div class="container">' +
       '<div class="ornament">' + SE.icon("cross") + "</div>" +
-      '<blockquote class="pullquote reveal">« ' + SE.esc(p.quote.text) + " »<cite>" + SE.esc(p.quote.cite) + "</cite></blockquote>" +
+      '<blockquote class="pullquote">« ' + SE.esc(p.quote.text) + " »<cite>" + SE.esc(p.quote.cite) + "</cite></blockquote>" +
       "</div></section>" +
 
       /* Chronologie */
       '<section class="section section--green"><div class="container">' +
       '<div class="section-head section-head--center"><h2>Les grandes étapes de sa vie</h2></div>' +
       '<ol class="timeline timeline--alt">' + p.timeline.map(function (t) {
-        return '<li class="timeline__item reveal"><span class="timeline__dot"></span><div class="timeline__year">' + SE.esc(t.year) + '</div><h3 class="timeline__title">' + SE.esc(t.title) + "</h3></li>";
+        return '<li class="timeline__item"><span class="timeline__dot"></span><div class="timeline__year">' + SE.esc(t.year) + '</div><h3 class="timeline__title">' + SE.esc(t.title) + "</h3></li>";
       }).join("") + "</ol></div></section>" +
 
       /* Valeurs */
-      '<section class="section section--green" style="padding-top:0"><div class="container">' +
+      '<section class="section section--green pt-0"><div class="container">' +
       '<div class="section-head section-head--center"><h2>Ce qu\'elle incarne</h2></div>' +
       '<div class="values">' + data.values.map(function (v) {
-        return '<div class="value reveal">' + SE.icon(v.icon) + "<h3>" + SE.esc(v.title) + "</h3><p>" + SE.esc(v.text) + "</p></div>";
+        return '<div class="value">' + SE.icon(v.icon) + "<h3>" + SE.esc(v.title) + "</h3><p>" + SE.esc(v.text) + "</p></div>";
       }).join("") + "</div></div></section>" +
 
       /* Aujourd'hui */
@@ -93,7 +92,7 @@
       '<div class="section-head section-head--center"><h2>L\'exemple de sainte Élisabeth aujourd\'hui</h2>' +
       "<p>À Yopougon comme ailleurs, son exemple nous invite à une foi qui se traduit en actes.</p></div>" +
       '<div class="grid grid--4">' + data.today.map(function (t) {
-        return '<div class="today-card reveal"><h3>' + SE.icon(t.icon) + SE.esc(t.title) + "</h3><p>" + SE.esc(t.text) + "</p></div>";
+        return '<div class="today-card"><h3>' + SE.icon(t.icon) + SE.esc(t.title) + "</h3><p>" + SE.esc(t.text) + "</p></div>";
       }).join("") + "</div>" +
       '<div class="center mt-6"><a class="btn btn--primary" href="mouvements.html">S\'engager dans un mouvement</a></div>' +
       "</div></section>"

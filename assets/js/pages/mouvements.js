@@ -12,7 +12,6 @@
       });
     });
 
-    SE.observeReveal();
 
     /* Arrivée depuis un lien direct (ex. mouvements.html#colombes) */
     if (window.location.hash) {

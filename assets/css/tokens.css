@@ -32,15 +32,6 @@
   --gold: #B8862B;
   --gold-soft: #E5C98E;
 
-  /* Anciens noms conservés pour la compatibilité des composants */
-  --ivory: var(--paper);
-  --ivory-2: var(--paper-2);
-  --beige: var(--paper-3);
-  --beige-2: var(--line-strong);
-  --gold-600: var(--rubric);
-  --gold-300: var(--gold-soft);
-  --gold-100: #F6EFE0;
-
   /* Couleur du temps liturgique (par défaut : temps ordinaire) */
   --season: #2E6B47;
   --season-soft: #E5EFE8;
@@ -49,8 +40,6 @@
   /* Typographie */
   --font-text: "Literata", Georgia, "Times New Roman", serif;
   --font-ui: "Figtree", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --font-display: var(--font-text);
-  --font-body: var(--font-text);
 
   /* Échelle (base 18 px, rapport ~1,25) */
   --fs-xs: 0.8125rem;

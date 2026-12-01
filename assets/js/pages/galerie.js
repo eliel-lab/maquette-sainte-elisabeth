@@ -10,6 +10,5 @@
         item.hidden = filter !== "*" && item.getAttribute("data-category") !== filter;
       });
     });
-    SE.observeReveal();
   });
 })(window.SE);
