@@ -35,7 +35,8 @@ Puis ouvrez <http://localhost:5500>.
 ## Structure du code
 
 ```
-index.html … contact.html      Pages (balisage uniquement)
+templates/                     ★ PAGES SOURCES (à modifier) : index.html … 404.html
+index.html … 404.html          Pages GÉNÉRÉES par tools/build.js (ne pas modifier à la main)
 assets/
   css/
     tokens.css                 Couleurs, typographie, espacements (identité visuelle)
@@ -52,7 +53,20 @@ docs/
   RECHERCHE.md                 Dossier de recherche avec sources et niveaux de fiabilité
   ARCHITECTURE-ADMIN.md        Plan d'évolution vers le site administrable (phase 2)
 tools/serve.js                 Serveur local sans dépendance
+tools/build.js                 Génération des pages (pré-rendu)
 ```
+
+### Pages générées à l'avance (référencement et aperçus de liens)
+
+Les contenus sont affichés par JavaScript. Pour que Google et les aperçus de liens (WhatsApp, Facebook) voient tout le texte, chaque page est **générée à l'avance** : `tools/build.js` ouvre les modèles de `templates/` dans Edge ou Chrome sans fenêtre, attend l'affichage complet et enregistre le HTML final à la racine. Le JavaScript reste chargé et rend la page interactive.
+
+**Après toute modification** de `templates/` ou de `assets/js/content/`, relancez :
+
+```powershell
+node tools/build.js
+```
+
+Aucune dépendance n'est installée. Le navigateur est détecté automatiquement ; sinon, indiquez son chemin dans la variable `CHROME_PATH`. Pour prévisualiser un modèle sans régénérer : `http://localhost:5500/__src/index.html`.
 
 ### Modifier un contenu
 
@@ -102,7 +116,7 @@ Le fichier `.nojekyll` est déjà présent (publication telle quelle). Les pages
 
 ## Technologies
 
-HTML5, CSS3 (variables, grilles, `clamp()`), JavaScript natif (ES5+, sans framework ni dépendance), SVG. Polices : Cormorant Garamond (titres) et Manrope (texte), via Google Fonts.
+HTML5, CSS3 (variables, grilles, `clamp()`), JavaScript natif (ES5+, sans framework ni dépendance), SVG. Polices : Literata (titres et texte, conçue pour la lecture) et Figtree (interface), via Google Fonts.
 
 ## Accessibilité et qualité
 
@@ -115,4 +129,4 @@ HTML5, CSS3 (variables, grilles, `clamp()`), JavaScript natif (ES5+, sans framew
 ## Image de la sainte patronne et palette
 
 - **Image :** Mariotto Albertinelli, *La Visitation* (1503), Galerie des Offices, Florence — **domaine public**, fichier `assets/img/visitation-albertinelli.jpg` issu de [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Albertinelli_-_Visitazione_(nella_predella_Episodi_dell%E2%80%99Infanzia_di_Cristo),_1503,_1890_n.1587_(cropped).jpg). Choisie parce qu'elle montre sainte Élisabeth en robe verte et voile blanc, comme la Visitation utilisée en photo de profil par la page Facebook de la paroisse (œuvre vénitienne non identifiée en haute définition).
-- **Palette** (`assets/css/tokens.css`) tirée de sainte Élisabeth dans ce tableau : vert olive de sa robe, or safran de son manteau, blanc de son voile ; rouge (`--crimson`) et bleu (`--marian-blue`) de Marie en accents.
+- **Direction « le Missel »** (`assets/css/tokens.css`) : encre noire sur papier blanc, repères en rouge comme les rubriques des livres liturgiques, vert institutionnel, filets d'or. La couleur d'accent suit automatiquement le temps liturgique (`assets/js/core/liturgie.js`, calcul à partir de la date de Pâques) : violet pendant l'Avent et le Carême, or à Noël et au temps pascal, rouge à la Semaine sainte et à la Pentecôte, vert au temps ordinaire.

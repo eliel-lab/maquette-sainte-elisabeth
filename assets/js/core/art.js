@@ -202,3 +202,19 @@ window.SE = window.SE || {};
       '<span class="photo-slot__label">' + SE.icon("camera") + "Photo à fournir par la paroisse</span></div>";
   };
 })(window.SE);
+
+/* --------------------------------------------------------------------------
+   Direction « le Missel » : les scènes dessinées sont remplacées par des
+   emplacements neutres et honnêtes, en attendant les photos autorisées de la
+   paroisse. (Les fonctions d'origine restent ci-dessus pour mémoire.)
+   -------------------------------------------------------------------------- */
+(function (SE) {
+  "use strict";
+  SE.art.scene = function (motif, tone, label) {
+    return '<div class="ph" role="img" aria-label="' + SE.esc(label || "Photographie") + ' (photo à venir)">' + SE.icon("camera") + "</div>";
+  };
+  SE.art.slot = function (motif, tone, label, extraClass) {
+    return '<div class="photo-slot ' + (extraClass || "") + '">' + SE.art.scene(motif, tone, label) +
+      '<span class="photo-slot__label">Photo à venir</span></div>';
+  };
+})(window.SE);

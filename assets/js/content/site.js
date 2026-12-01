@@ -9,7 +9,7 @@ window.SE.content = window.SE.content || {};
 window.SE.content.site = {
   name: "Sainte-Élisabeth",
   fullName: "Paroisse Sainte-Élisabeth de Yopougon Ananeraie",
-  place: "Yopougon Ananeraie · Abidjan",
+  place: "Yopougon Ananeraie, Abidjan",
 
   /* Vérifié : tableau diocésain 2021-2022, presse 2024 et 2026 */
   diocese: "Diocèse de Yopougon",

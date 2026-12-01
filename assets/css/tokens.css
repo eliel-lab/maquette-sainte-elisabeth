@@ -1,54 +1,66 @@
 /* ==========================================================================
-   Design tokens — Identité visuelle « Sainte-Élisabeth »
-   Couleurs tirées de sainte Élisabeth dans « La Visitation » (Albertinelli, 1503) :
-   vert olive de sa robe (espérance) · or safran de son manteau (sacré) ·
-   blanc de son voile (pureté) · rouge et bleu de Marie en accents.
+   Design tokens — direction « le Missel »
+   Inspirée des livres liturgiques : encre noire sur papier blanc, rubriques
+   en rouge, filets d'or, et une couleur qui suit le temps liturgique.
    ========================================================================== */
 :root {
-  /* Couleurs principales */
-  --green-950: #111a10;
-  --green-900: #1a2a17;
-  --green-800: #26391f;
-  --green-700: #36502b;
-  --green-600: #4b6a37;
-  --green-100: #e9eddf;
+  /* Papier et encre */
+  --paper: #FCFBF8;
+  --paper-2: #F3F2ED;
+  --paper-3: #E9E7E0;
+  --ink: #1F1D1A;
+  --ink-2: #47433D;
+  --ink-3: #69645C;
+  --line: #E1DED6;
+  --line-strong: #C9C4B8;
+  --white: #FFFFFF;
 
-  --ivory: #fbf8f1;
-  --ivory-2: #f6f1e6;
-  --beige: #ece2cf;
-  --beige-2: #e2d4bb;
+  /* Rubrique : le rouge des livres liturgiques (repères, liens) */
+  --rubric: #A3241B;
+  --rubric-dark: #7E1B14;
 
-  --gold: #c8922e;
-  --gold-600: #a3701f;
-  --gold-300: #e7c27c;
-  --gold-100: #f6ead2;
+  /* Vert institutionnel (en-tête, pied de page) */
+  --green-950: #10241A;
+  --green-900: #173527;
+  --green-800: #1F4A35;
+  --green-700: #2B6045;
+  --green-100: #E6EEE8;
+  --on-green: #DCE6DF;
+  --on-green-2: #A9BDB0;
 
-  --crimson: #9b2c22;   /* robe de Marie — accents ponctuels */
-  --crimson-300: #d9826f;
-  --marian-blue: #24386e; /* manteau de Marie */
+  /* Or de la Visitation : filets fins uniquement */
+  --gold: #B8862B;
+  --gold-soft: #E5C98E;
 
-  --ink: #1c2420;
-  --ink-2: #47524c;
-  --ink-3: #6f7a73;
-  --line: #e3dccd;
-  --white: #ffffff;
+  /* Anciens noms conservés pour la compatibilité des composants */
+  --ivory: var(--paper);
+  --ivory-2: var(--paper-2);
+  --beige: var(--paper-3);
+  --beige-2: var(--line-strong);
+  --gold-600: var(--rubric);
+  --gold-300: var(--gold-soft);
+  --gold-100: #F6EFE0;
 
-  --warn-bg: #fff4d6;
-  --warn-ink: #7a5600;
-  --warn-line: #ecd08a;
+  /* Couleur du temps liturgique (par défaut : temps ordinaire) */
+  --season: #2E6B47;
+  --season-soft: #E5EFE8;
+  --season-on-dark: #9FD1B0;
 
   /* Typographie */
-  --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
-  --font-body: "Manrope", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-text: "Literata", Georgia, "Times New Roman", serif;
+  --font-ui: "Figtree", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-display: var(--font-text);
+  --font-body: var(--font-text);
 
-  --fs-xs: 0.78rem;
-  --fs-sm: 0.9rem;
-  --fs-base: 1rem;
-  --fs-md: 1.125rem;
-  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --fs-xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
-  --fs-2xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
-  --fs-3xl: clamp(2.75rem, 1.8rem + 4vw, 5.25rem);
+  /* Échelle (base 18 px, rapport ~1,25) */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.125rem;
+  --fs-md: 1.25rem;
+  --fs-lg: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --fs-xl: clamp(1.75rem, 1.45rem + 1.2vw, 2.375rem);
+  --fs-2xl: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+  --fs-3xl: clamp(2.5rem, 1.7rem + 3.4vw, 4.25rem);
 
   /* Espacements */
   --space-1: 0.25rem;
@@ -59,20 +71,36 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4.5rem;
-  --space-9: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --space-9: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
 
-  --container: 1200px;
-  --container-narrow: 760px;
+  --container: 1180px;
+  --container-narrow: 720px;
+  --measure: 66ch;
 
-  /* Formes & ombres */
-  --radius-sm: 6px;
-  --radius: 12px;
-  --radius-lg: 20px;
+  /* Formes : arrondis faibles et hiérarchisés */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(26, 42, 23, 0.06), 0 1px 1px rgba(26, 42, 23, 0.04);
-  --shadow: 0 10px 30px -12px rgba(26, 42, 23, 0.18), 0 2px 6px rgba(26, 42, 23, 0.05);
-  --shadow-lg: 0 30px 60px -20px rgba(26, 42, 23, 0.3);
+  --shadow-sm: 0 1px 2px rgba(31, 29, 26, 0.06);
+  --shadow: 0 6px 20px -10px rgba(31, 29, 26, 0.25);
+  --shadow-lg: 0 24px 48px -24px rgba(31, 29, 26, 0.35);
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --header-h: 72px;
+  --header-h: 64px;
+}
+
+/* Couleurs liturgiques */
+[data-season="avent"], [data-season="careme"] {
+  --season: #5B2D6E; --season-soft: #EFE8F2; --season-on-dark: #CDB4DA;
+}
+[data-season="noel"], [data-season="pascal"] {
+  --season: #A87A22; --season-soft: #F6EFE0; --season-on-dark: #E5C98E;
+}
+[data-season="semaine-sainte"], [data-season="pentecote"] {
+  --season: #A3241B; --season-soft: #F6E6E4; --season-on-dark: #F0A99F;
+}
+
+@media (max-width: 759px) {
+  :root { --header-h: 56px; }
 }

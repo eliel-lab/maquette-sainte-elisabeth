@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paroisse Sainte-Élisabeth de Yopougon Ananeraie — Maquette de démonstration</title>
+  <meta name="description" content="Maquette non officielle du futur site web de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie (Diocèse de Yopougon, Abidjan).">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Paroisse Sainte-Élisabeth (maquette)">
+  <meta property="og:title" content="Paroisse Sainte-Élisabeth de Yopougon Ananeraie — Maquette de démonstration">
+  <meta property="og:description" content="Maquette non officielle du futur site web de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie (Diocèse de Yopougon, Abidjan).">
+  <meta property="og:url" content="https://eliel-lab.github.io/maquette-sainte-elisabeth/">
+  <meta property="og:image" content="https://eliel-lab.github.io/maquette-sainte-elisabeth/assets/img/visitation-640.jpg">
+  <meta property="og:image:alt" content="La Visitation : sainte Élisabeth embrasse la Vierge Marie (M. Albertinelli, 1503)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#173527">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/img/visitation-1000.jpg" imagesrcset="assets/img/visitation-640.jpg 640w, assets/img/visitation-1000.jpg 1000w" imagesizes="(min-width: 900px) 46vw, 100vw">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div id="site-header"></div>
+  <noscript><p class="notice">Activez JavaScript pour afficher la navigation et les contenus dynamiques.</p></noscript>
+
+  <main id="contenu">
+    <!-- En-tête : la Visitation en arrière-plan, puis l'essentiel : les messes du week-end -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__art">
+        <img src="assets/img/visitation-1000.jpg" srcset="assets/img/visitation-640.jpg 640w, assets/img/visitation-1000.jpg 1000w" sizes="(min-width: 900px) 46vw, 100vw" alt="La Visitation : sainte Élisabeth, en robe verte et voile blanc, embrasse la Vierge Marie" width="1000" height="1584" fetchpriority="high">
+      </div>
+      <p class="art-credit">Mariotto Albertinelli, <em>La Visitation</em>, 1503. Galerie des Offices, Florence (domaine public)</p>
+      <div class="container hero__content">
+        <div class="hero__intro">
+          <span class="rubric hero__kicker">Diocèse de Yopougon</span>
+          <h1 id="hero-title">Paroisse Sainte-Élisabeth de Yopougon Ananeraie</h1>
+          <p class="hero__slogan" id="hero-slogan"></p>
+        </div>
+        <div class="weekend" id="quick-times" aria-labelledby="weekend-title"></div>
+      </div>
+    </section>
+
+    <!-- Bienvenue et présentation -->
+    <section class="section" aria-labelledby="welcome-title">
+      <div class="container welcome">
+        <div>
+          <h2 id="welcome-title" class="welcome__quote">Bienvenue dans notre communauté de foi.</h2>
+          <p class="lead">La Paroisse Sainte-Élisabeth de Yopougon Ananeraie est une communauté réunie autour du Christ, de la prière, de la fraternité et du service. Découvrez notre vie paroissiale, nos célébrations et les différentes activités qui nous unissent.</p>
+          <p class="editorial-note">Texte proposé à titre éditorial, à valider par le curé.</p>
+          <div class="btn-row mt-6">
+            <a class="btn btn--primary" href="paroisse.html">Découvrir la paroisse</a>
+            <a class="btn btn--ghost" href="paroisse.html#histoire">Notre histoire</a>
+          </div>
+        </div>
+        <ul class="pillars" id="pillars" aria-label="Ce qui nous rassemble"></ul>
+      </div>
+    </section>
+
+    <!-- Actualités : une à la une, puis une liste -->
+    <section class="section section--ivory2" aria-labelledby="news-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="news-title">Dernières nouvelles</h2>
+          <a class="link-arrow" href="actualites.html">Toutes les actualités</a>
+        </div>
+        <div id="home-news"></div>
+      </div>
+    </section>
+
+    <!-- Agenda -->
+    <section class="section" aria-labelledby="events-title">
+      <div class="container split split--wide-left">
+        <div>
+          <h2 id="events-title">Prochains rendez-vous</h2>
+          <p class="lead">Célébrations, retraites, rencontres des mouvements : l'agenda permet à chacun de s'organiser.</p>
+          <div class="notice"><span data-icon="info"></span><p>Les rendez-vous affichés sont des <strong>exemples fictifs</strong>. Le calendrier réel sera fourni par la paroisse.</p></div>
+          <p class="mt-6"><a class="link-arrow" href="actualites.html#agenda">Ouvrir le calendrier</a></p>
+        </div>
+        <div class="event-list" id="home-events"></div>
+      </div>
+    </section>
+
+    <!-- Mouvements : un index, pas une grille de cartes -->
+    <section class="section section--green" aria-labelledby="mov-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <h2 id="mov-title">Mouvements et services</h2>
+            <p>Évangélisation, jeunesse, enfance, prière, chorales, liturgie : chacun peut trouver sa place.</p>
+          </div>
+          <a class="btn btn--light" href="mouvements.html">Voir les fiches</a>
+        </div>
+        <ul class="index-list" id="home-movements"></ul>
+      </div>
+    </section>
+
+    <!-- Sainte Élisabeth : la parole de l'Évangile qui inspire le slogan -->
+    <section class="section" aria-labelledby="patron-title">
+      <div class="container patron-quote">
+        <blockquote>« Rien n'est impossible à Dieu. »<cite>Évangile selon saint Luc 1, 37</cite></blockquote>
+        <div>
+          <h2 id="patron-title" style="font-size:var(--fs-xl)">Sainte Élisabeth, mère de Jean-Baptiste</h2>
+          <p>Parente de la Vierge Marie, elle l'accueillit lors de la Visitation et reconnut en elle « la mère de mon Seigneur ». C'est à son sujet que l'ange affirme que rien n'est impossible à Dieu.</p>
+          <a class="btn btn--ghost" href="sainte-elisabeth.html">Lire son histoire</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact et localisation -->
+    <section class="section section--ivory2" aria-labelledby="contact-title">
+      <div class="container split">
+        <div>
+          <h2 id="contact-title">Nous trouver</h2>
+          <ul class="contact-list" id="home-contact"></ul>
+          <a class="btn btn--primary mt-6" href="contact.html">Écrire à la paroisse</a>
+        </div>
+        <div>
+          <div class="map-frame map-frame--short" id="home-map"></div>
+          <p class="editorial-note" style="margin-top:.6rem">Position approximative ; coordonnées exactes à confirmer.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/core/liturgie.js"></script>
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/art.js"></script>
+  <script src="assets/js/content/site.js"></script>
+  <script src="assets/js/content/horaires.js"></script>
+  <script src="assets/js/content/paroisse.js"></script>
+  <script src="assets/js/content/actualites.js"></script>
+  <script src="assets/js/content/mouvements.js"></script>
+  <script src="assets/js/content/patronne.js"></script>
+  <script src="assets/js/components/layout.js"></script>
+  <script src="assets/js/components/cards.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>

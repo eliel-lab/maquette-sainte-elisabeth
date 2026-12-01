@@ -23,25 +23,29 @@
     var cur = currentPage();
     return site.nav.map(function (item) {
       var active = item.href === cur ? ' aria-current="page"' : "";
-      return '<li><a href="' + item.href + '"' + active + ">" + SE.esc(item.label) +
-        (cls === "mobile" ? SE.icon("arrowRight") : "") + "</a></li>";
+      return '<li><a href="' + item.href + '"' + active + ">" + SE.esc(item.label) + "</a></li>";
     }).join("");
+  }
+
+  /* Temps liturgique du jour, calculé par core/liturgie.js */
+  function seasonLabel(cls) {
+    return SE.season ? '<span class="' + cls + '" title="Couleur liturgique du jour">' + SE.esc(SE.season.label) + "</span>" : "";
   }
 
   function header() {
     return '<div class="demo-bar" role="note"><strong>Maquette de démonstration non officielle</strong><span class="demo-bar__more"> — ce site n\'est ni administré ni validé par la paroisse.</span> ' +
       '<a href="proposition.html">En savoir plus</a></div>' +
-      '<header class="site-header" id="top"><div class="container header-inner">' + brand() +
+      '<header class="site-header" id="top"><div class="header-inner">' + brand() +
       '<nav class="main-nav" aria-label="Navigation principale"><ul>' + navLinks() + "</ul></nav>" +
-      '<a class="btn btn--gold btn--sm header-cta" href="horaires.html">' + SE.icon("clock") + "Horaires des messes</a>" +
-      '<button class="nav-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="Ouvrir le menu">' + SE.icon("menu") + "</button>" +
+      seasonLabel("header-season") +
+      '<button class="nav-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false">' + SE.icon("menu") + "Menu</button>" +
       "</div></header>" +
       '<div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu" hidden>' +
       '<div class="mobile-nav__top">' + brand() +
       '<button class="mobile-nav__close" type="button" aria-label="Fermer le menu">' + SE.icon("close") + "</button></div>" +
       '<nav aria-label="Navigation mobile"><ul>' + navLinks("mobile") + "</ul></nav>" +
-      '<div class="mobile-nav__foot"><p><em>« ' + SE.esc(site.slogan.main) + ' »</em></p>' +
-      '<a class="btn btn--gold" href="horaires.html">' + SE.icon("clock") + "Horaires des messes</a></div></div>";
+      '<div class="mobile-nav__foot">' + seasonLabel("mobile-nav__season") +
+      '<p><em>« ' + SE.esc(site.slogan.main) + ' »</em></p></div></div>';
   }
 
   function footer() {
@@ -51,7 +55,7 @@
       '<div class="footer-grid">' +
       '<div class="footer-brand">' + brand() +
       '<p class="footer-slogan">« ' + SE.esc(site.slogan.main) + " »</p>" +
-      "<p>" + SE.esc(site.diocese) + " · " + SE.esc(site.vicariate) + "</p></div>" +
+      "<p>" + SE.esc(site.diocese) + "<br>" + SE.esc(site.vicariate) + "</p></div>" +
       "<div><h4>La paroisse</h4><ul>" +
       '<li><a href="paroisse.html">Notre paroisse</a></li>' +
       '<li><a href="paroisse.html#histoire">Notre histoire</a></li>' +
@@ -67,11 +71,11 @@
       "<li>Tél. : " + (c.phone ? '<a href="tel:+225' + SE.esc(c.phone.replace(/\s/g, "")) + '">' + SE.esc(c.phone) + "</a>" : SE.tbc()) + "</li>" +
       "<li>E-mail : " + (c.email ? "<a href=\"mailto:" + SE.esc(c.email) + "\" style=\"word-break:break-all\">" + SE.esc(c.email) + "</a>" : SE.tbc()) + "</li>" +
       '<li><a href="' + SE.esc(fb.url) + '" target="_blank" rel="noopener">Page Facebook officielle</a></li>' +
-      '<li><a href="contact.html">Toutes les coordonnées →</a></li></ul></div>' +
+      '<li><a href="contact.html">Toutes les coordonnées</a></li></ul></div>' +
       "</div>" +
       '<div class="footer-bottom"><span>Maquette non officielle proposée à la ' + SE.esc(site.fullName) + '. Contenus et photographies à valider par la paroisse.</span>' +
       '<span>Image : M. Albertinelli, <em>La Visitation</em> (1503), domaine public</span>' +
-      '<span><a href="proposition.html">À propos de cette proposition</a> · <a href="#top">Haut de page ↑</a></span></div>' +
+      '<span><a href="proposition.html">À propos de cette proposition</a></span><span><a href="#top">Haut de page</a></span></div>' +
       "</div></footer>" +
       /* Bouton WhatsApp de démonstration (numéro non encore communiqué) */
       '<button class="wa-fab" type="button" aria-controls="wa-pop" aria-expanded="false" aria-label="Contacter la paroisse sur WhatsApp">' + SE.icon("whatsapp") + "</button>" +
@@ -92,10 +96,13 @@
 
     function open() {
       panel.hidden = false;
-      requestAnimationFrame(function () { panel.classList.add("is-open"); });
+      requestAnimationFrame(function () {
+        panel.classList.add("is-open");
+        /* Le focus ne peut aller sur le bouton qu'une fois le menu visible */
+        requestAnimationFrame(function () { closeBtn.focus(); });
+      });
       toggle.setAttribute("aria-expanded", "true");
       document.body.classList.add("nav-open");
-      closeBtn.focus();
     }
     function close() {
       panel.classList.remove("is-open");
@@ -107,8 +114,16 @@
     toggle.addEventListener("click", open);
     closeBtn.addEventListener("click", close);
     panel.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
+    /* Échap ferme le menu ; Tab reste à l'intérieur du menu tant qu'il est ouvert */
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && panel.classList.contains("is-open")) close();
+      if (!panel.classList.contains("is-open")) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.key === "Tab") {
+        var f = SE.$$("a[href], button:not([disabled])", panel);
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
     window.addEventListener("resize", function () {
       if (window.innerWidth >= 1180 && panel.classList.contains("is-open")) close();

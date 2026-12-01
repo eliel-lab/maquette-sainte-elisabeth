@@ -16,24 +16,23 @@
 
   /* Carte d'actualité */
   SE.ui.newsCard = function (a) {
-    return '<article class="news-card reveal">' +
-      SE.art.slot(a.motif, a.tone, a.title, "news-card__media") +
+    return '<article class="news-card">' +
       '<div class="news-card__body">' +
-      '<div class="news-card__meta"><span class="badge">' + SE.esc(a.category) + "</span>" +
-      '<time datetime="' + SE.esc(a.date) + '">' + SE.formatDate(a.date) + "</time></div>" +
+      '<div class="news-card__meta"><time datetime="' + SE.esc(a.date) + '">' + SE.formatDate(a.date) + "</time>" +
+      '<span class="badge">' + SE.esc(a.category) + "</span></div>" +
       '<h3 class="news-card__title"><a href="actualites.html?article=' + encodeURIComponent(a.id) + '" data-article="' + SE.esc(a.id) + '">' + SE.esc(a.title) + "</a></h3>" +
       '<p class="news-card__excerpt">' + SE.esc(a.excerpt) + "</p>" +
-      '<div class="news-card__foot">' + kindTag(a) + '<span class="link-arrow">Lire ' + SE.icon("arrowRight") + "</span></div>" +
+      '<div class="news-card__foot">' + kindTag(a) + "</div>" +
       "</div></article>";
   };
 
   /* Élément d'agenda */
   SE.ui.eventItem = function (e) {
     var d = SE.parseDate(e.date);
-    return '<div class="event-item reveal">' +
+    return '<div class="event-item">' +
       '<div class="event-date"><span class="event-date__day">' + d.getDate() + '</span><span class="event-date__month">' + SE.monthShort(e.date) + "</span></div>" +
       "<div><h3>" + SE.esc(e.title) + "</h3>" +
-      "<p>" + SE.icon("clock").replace('class="icon"', 'class="icon" style="width:14px;height:14px;display:inline;vertical-align:-2px"') + " " + SE.val(e.time) + "</p>" +
+      "<p>Horaire : " + (e.time ? SE.esc(e.time) : SE.tbc("à confirmer")) + "</p>" +
       kindTag(e) + "</div></div>";
   };
 
@@ -43,14 +42,13 @@
     tbc: ["status--tbc", "À confirmer"]
   };
 
-  /* Carte de mouvement */
+  /* Mouvement : ligne dépliable (nom, domaine, fiabilité ; détails au clic) */
   SE.ui.movementCard = function (m) {
     var st = STATUS[m.status] || STATUS.tbc;
-    return '<article class="card movement-card reveal" id="' + SE.esc(m.id) + '">' +
-      SE.art.slot(m.motif, m.tone, m.name, "movement-card__media") +
+    return '<details class="movement-card" id="' + SE.esc(m.id) + '">' +
+      "<summary><h3>" + SE.esc(m.name) + "</h3>" +
+      '<span class="movement-card__meta"><span>' + SE.esc(m.category) + '</span><span class="status ' + st[0] + '">' + st[1] + "</span></span></summary>" +
       '<div class="movement-card__body">' +
-      '<div class="movement-card__status"><span class="status ' + st[0] + '">' + st[1] + '</span><span class="badge">' + SE.esc(m.category) + "</span></div>" +
-      "<h3>" + SE.esc(m.name) + "</h3>" +
       "<p>" + SE.esc(m.presentation) + "</p>" +
       "<dl>" +
       "<div><dt>Mission</dt><dd>" + SE.esc(m.mission) + "</dd></div>" +
@@ -58,7 +56,7 @@
       "<div><dt>Contact</dt><dd>" + SE.val(m.contact) + "</dd></div>" +
       (m.statusNote ? "<div><dt>État des informations</dt><dd>" + SE.esc(m.statusNote) +
         (m.source ? ' — <a href="' + SE.esc(m.source.url) + '" target="_blank" rel="noopener">' + SE.esc(m.source.label) + "</a>" : "") + "</dd></div>" : "") +
-      "</dl></div></article>";
+      "</dl></div></details>";
   };
 
   /* Fenêtre de lecture d'un article */

@@ -17,7 +17,7 @@
     /* Arrivée depuis un lien direct (ex. mouvements.html#colombes) */
     if (window.location.hash) {
       var target = document.getElementById(window.location.hash.slice(1));
-      if (target) setTimeout(function () { target.scrollIntoView(); target.classList.add("is-visible"); }, 50);
+      if (target) setTimeout(function () { if (target.tagName === "DETAILS") target.open = true; target.scrollIntoView(); }, 50);
     }
   });
 })(window.SE);

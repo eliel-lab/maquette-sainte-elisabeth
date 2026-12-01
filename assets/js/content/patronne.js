@@ -106,7 +106,7 @@ window.SE.content.patronne = {
       subtitle: "Celle qui accueillit Marie et reconnut le Seigneur",
       art: "visitation",
       image: {
-        src: "assets/img/visitation-albertinelli.jpg",
+        src: "assets/img/visitation-1000.jpg",
         alt: "La Visitation : sainte Élisabeth, en robe verte et voile blanc, embrasse la Vierge Marie",
         credit: "Mariotto Albertinelli, La Visitation, 1503 — Galerie des Offices, Florence (domaine public)"
       },

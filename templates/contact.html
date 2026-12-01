@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact et localisation — Paroisse Sainte-Élisabeth (maquette)</title>
+  <meta name="description" content="Adresse, contacts, horaires du secrétariat et plan d'accès de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Paroisse Sainte-Élisabeth (maquette)">
+  <meta property="og:title" content="Contact et localisation — Paroisse Sainte-Élisabeth (maquette)">
+  <meta property="og:description" content="Adresse, contacts, horaires du secrétariat et plan d'accès de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle.">
+  <meta property="og:url" content="https://eliel-lab.github.io/maquette-sainte-elisabeth/contact.html">
+  <meta property="og:image" content="https://eliel-lab.github.io/maquette-sainte-elisabeth/assets/img/visitation-640.jpg">
+  <meta property="og:image:alt" content="La Visitation : sainte Élisabeth embrasse la Vierge Marie (M. Albertinelli, 1503)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1a2a17">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div id="site-header"></div>
+
+  <main id="contenu">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Contact</nav>
+        <h1>Contact et localisation</h1>
+        <p>Une question, une demande de sacrement, une intention de messe, ou simplement l'envie de nous rejoindre ? Nous sommes à votre écoute.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container split" style="align-items:start">
+        <div class="reveal">
+          <h2>Nous joindre</h2>
+          <div class="notice notice--info" style="margin-bottom:var(--space-5)">
+            <span data-icon="info"></span>
+            <p>Téléphone, e-mail et boîte postale proviennent de la page Facebook officielle de la paroisse. L'adresse précise, le WhatsApp et les horaires du secrétariat restent à confirmer.</p>
+          </div>
+          <ul class="contact-list" id="contact-list"></ul>
+        </div>
+
+        <div class="card reveal">
+          <h2 style="font-size:var(--fs-xl)">Écrire à la paroisse</h2>
+          <p>Formulaire de démonstration : <strong>aucun message n'est envoyé ni enregistré</strong> dans cette maquette.</p>
+          <form class="form" id="contact-form" novalidate>
+            <div class="form-row form-row--2">
+              <div class="field">
+                <label for="f-name">Nom et prénom</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-name">
+                <span class="field__error" id="e-name"></span>
+              </div>
+              <div class="field">
+                <label for="f-email">Adresse e-mail</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="e-email">
+                <span class="field__error" id="e-email"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-subject">Objet de votre demande</label>
+              <select id="f-subject" name="subject" required aria-describedby="e-subject">
+                <option value="">Choisir…</option>
+                <option>Renseignement général</option>
+                <option>Baptême</option>
+                <option>Mariage</option>
+                <option>Catéchèse / première communion / confirmation</option>
+                <option>Intention de messe</option>
+                <option>Rejoindre un mouvement</option>
+                <option>Autre</option>
+              </select>
+              <span class="field__error" id="e-subject"></span>
+            </div>
+            <div class="field">
+              <label for="f-message">Message</label>
+              <textarea id="f-message" name="message" required minlength="10" maxlength="2000" aria-describedby="e-message"></textarea>
+              <span class="field__error" id="e-message"></span>
+            </div>
+            <div class="field field--check">
+              <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent">
+              <label for="f-consent">J'accepte que mes informations soient utilisées uniquement pour répondre à ma demande.</label>
+              <span class="field__error" id="e-consent" style="grid-column:2"></span>
+            </div>
+            <!-- Champ piège anti-robots (sera vérifié côté serveur dans la version finale) -->
+            <div class="visually-hidden" aria-hidden="true"><label for="f-website">Site web</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <button class="btn btn--primary" type="submit"><span data-icon="send"></span>Envoyer (démonstration)</button>
+            <div class="form-status form-status--ok" id="form-status" role="status" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--beige">
+      <div class="container">
+        <div class="section-head">
+          <h2>Venir à la paroisse</h2>
+          <p>Quartier Ananeraie, commune de Yopougon, Abidjan. Position exacte à confirmer.</p>
+        </div>
+        <div class="map-frame reveal" id="map"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/core/liturgie.js"></script>
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/art.js"></script>
+  <script src="assets/js/content/site.js"></script>
+  <script src="assets/js/components/layout.js"></script>
+  <script src="assets/js/pages/contact.js"></script>
+</body>
+</html>
