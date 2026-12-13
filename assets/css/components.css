@@ -67,6 +67,17 @@
 .main-nav a:hover { color: var(--ink); background: var(--paper-2); }
 .main-nav a[aria-current="page"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--season); border-radius: 0; }
 
+/* Sous-menu déroulant (Annonces) */
+.main-nav .has-sub { position: relative; display: flex; align-items: center; }
+.main-nav .has-sub > a { padding-right: 0.2rem; }
+.sub-toggle { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 32px; padding: 0; border: 0; background: none; color: var(--ink-3); border-radius: var(--radius-sm); }
+.sub-toggle:hover { color: var(--ink); background: var(--paper-2); }
+.sub-toggle svg { width: 14px; height: 14px; transform: rotate(90deg); transition: transform .2s; }
+.main-nav .sub-nav { display: none; position: absolute; top: 100%; left: 0; z-index: 40; min-width: 230px; flex-direction: column; gap: 0; padding: 0.4rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.main-nav .has-sub:hover .sub-nav, .main-nav .has-sub:focus-within .sub-nav, .main-nav .has-sub.is-open .sub-nav { display: flex; }
+.main-nav .has-sub.is-open .sub-toggle svg, .main-nav .has-sub:hover .sub-toggle svg { transform: rotate(-90deg); }
+.main-nav .sub-nav a { padding: 0.6rem 0.75rem; }
+
 .header-season {
   display: none;
   align-items: center;
@@ -143,6 +154,9 @@
 }
 .mobile-nav li a[aria-current="page"] { color: var(--rubric); }
 .mobile-nav li a svg { display: none; }
+.mobile-nav .sub-nav { padding: 0 0 0.6rem 1rem; }
+.mobile-nav .sub-nav li { border-bottom: 0; }
+.mobile-nav .sub-nav a { padding: 0.45rem 0; font-family: var(--font-ui); font-size: 1.05rem; color: var(--ink-2); }
 .mobile-nav__foot { margin-top: auto; padding-top: 1.5rem; color: var(--ink-2); font-size: var(--fs-sm); }
 .mobile-nav__season { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-2); display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
 .mobile-nav__season::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--season); }
@@ -452,38 +466,6 @@ body.nav-open { overflow: hidden; }
 .article-dialog__body h2 { font-size: var(--fs-xl); }
 .article-dialog__body .news-card__meta { flex-direction: row; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 .article-dialog__close { position: absolute; top: 12px; right: 12px; z-index: 3; background: var(--white); color: var(--ink); border-color: var(--line-strong); }
-
-/* --- Bouton WhatsApp de démonstration --------------------------------------------- */
-.wa-fab {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 60;
-  width: 54px; height: 54px;
-  border-radius: 50%;
-  border: 0;
-  background: #1F7A4F;
-  color: var(--white);
-  display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: var(--shadow);
-}
-.wa-fab svg { width: 26px; height: 26px; }
-.wa-pop {
-  position: fixed;
-  right: 16px;
-  bottom: 82px;
-  z-index: 61;
-  width: min(330px, calc(100vw - 32px));
-  background: var(--white);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--line);
-  padding: 1.2rem;
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-}
-.wa-pop h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
-.wa-pop p { color: var(--ink-2); margin-bottom: 0.75rem; }
 
 /* --- Pied de page -------------------------------------------------------------------- */
 .site-footer {

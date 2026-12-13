@@ -10,7 +10,7 @@ window.SE.content.paroisse = {
     { label: "Nom", value: "Paroisse Sainte-Élisabeth de Yopougon Ananeraie", note: "Nom officiel complet à confirmer" },
     { label: "Diocèse", value: "Diocèse de Yopougon", note: "Évêque : Mgr Jean Salomon Lezoutié (source : Catholic-Hierarchy)" },
     { label: "Vicariat forain", value: "Saint Matthieu", note: "Selon le tableau diocésain 2021-2022 — à reconfirmer" },
-    { label: "Localisation", value: "Ananeraie, Yopougon — Abidjan, Côte d'Ivoire", note: "Adresse précise à confirmer" },
+    { label: "Localisation", value: "Ananeraie, Yopougon — Abidjan, Côte d'Ivoire", note: "Adresse précise à confirmer", href: "contact.html#localisation" },
     { label: "Sainte patronne", value: "Sainte Élisabeth, mère de saint Jean-Baptiste", note: "Fêtée au Martyrologe romain le 5 novembre, avec saint Zacharie" },
     { label: "Date de fondation", value: null },
     { label: "Fête patronale", value: null, note: "Date retenue par la paroisse à confirmer (5 novembre, ou fête de la Visitation le 31 mai ?)" }

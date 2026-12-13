@@ -94,8 +94,46 @@
       '<div class="grid grid--4">' + data.today.map(function (t) {
         return '<div class="today-card"><h3>' + SE.icon(t.icon) + SE.esc(t.title) + "</h3><p>" + SE.esc(t.text) + "</p></div>";
       }).join("") + "</div>" +
-      '<div class="center mt-6"><a class="btn btn--primary" href="mouvements.html">S\'engager dans un mouvement</a></div>' +
-      "</div></section>"
+      "</div></section>" +
+
+      /* La vie d'autres saints */
+      (data.autresSaints && data.autresSaints.length
+        ? '<section class="section section--ivory2" id="autres-saints" aria-labelledby="autres-saints-title"><div class="container">' +
+          '<div class="section-head section-head--center"><h2 id="autres-saints-title">La vie d\'autres saints</h2>' +
+          "<p>Les proches de sainte Élisabeth dans l'Évangile, et des saints d'Afrique qui nous montrent le chemin. Touchez une carte pour lire sa vie.</p></div>" +
+          '<ul class="saints">' + data.autresSaints.map(function (s) {
+            return '<li><button type="button" class="saint-card" data-saint="' + SE.esc(s.id) + '" aria-haspopup="dialog">' +
+              '<img src="' + SE.esc(s.image.src) + '" alt="" loading="lazy" style="object-position:' + SE.esc(s.image.pos || "50% 20%") + '">' +
+              '<span class="saint-card__body"><span class="saint-card__role">' + SE.esc(s.role) + "</span>" +
+              '<span class="saint-card__name">' + SE.esc(s.name) + "</span>" +
+              '<span class="saint-card__summary">' + SE.esc(s.summary) + "</span>" +
+              '<span class="saint-card__more">Lire sa vie</span></span></button></li>';
+          }).join("") + "</ul></div></section>" +
+          '<dialog class="saint-dialog" id="saint-dialog" aria-labelledby="saint-dialog-title"></dialog>'
+        : "")
     );
   }
+
+  /* Fenêtre de lecture d'une vie de saint */
+  document.addEventListener("click", function (e) {
+    var dlg = SE.$("#saint-dialog");
+    if (!dlg) return;
+    var card = e.target.closest("[data-saint]");
+    if (card) {
+      var s = SE.content.patronne.autresSaints.filter(function (x) { return x.id === card.getAttribute("data-saint"); })[0];
+      if (!s) return;
+      dlg.innerHTML = '<div class="saint-dialog__inner">' +
+        '<button type="button" class="saint-dialog__close" data-close aria-label="Fermer">' + SE.icon("close") + "</button>" +
+        '<img src="' + SE.esc(s.image.src) + '" alt="' + SE.esc(s.name) + '" style="object-position:' + SE.esc(s.image.pos || "50% 20%") + '">' +
+        '<div class="saint-dialog__text"><span class="rubric">' + SE.esc(s.role) + "</span>" +
+        '<h2 id="saint-dialog-title">' + SE.esc(s.name) + "</h2>" +
+        '<p class="saint-dialog__feast">Fête : ' + SE.esc(s.feast) + "</p>" +
+        s.life.map(function (t) { return "<p>" + SE.esc(t) + "</p>"; }).join("") +
+        '<p class="saint-dialog__src">Source : <a href="' + SE.esc(s.source.url) + '" target="_blank" rel="noopener">' + SE.esc(s.source.label) + "</a><br>" +
+        "Image : " + SE.esc(s.image.credit) + "</p></div></div>";
+      dlg.showModal();
+      return;
+    }
+    if (e.target.closest("[data-close]") || e.target === dlg) dlg.close();
+  });
 })(window.SE);

@@ -8,7 +8,7 @@ window.SE = window.SE || {};
 window.SE.content = window.SE.content || {};
 
 window.SE.content.ceb = [
-  { id: "ceb-exemple-1", name: "CEB Saint Pierre (exemple)", quartier: null, meeting: null, contact: null, demo: true },
-  { id: "ceb-exemple-2", name: "CEB Sainte Marie (exemple)", quartier: null, meeting: null, contact: null, demo: true },
-  { id: "ceb-exemple-3", name: "CEB Saint Joseph (exemple)", quartier: null, meeting: null, contact: null, demo: true }
+  { id: "ceb-exemple-1", name: "CEB Saint Pierre (exemple)", quartier: null, meeting: null, responsable: null, contact: null, demo: true },
+  { id: "ceb-exemple-2", name: "CEB Sainte Marie (exemple)", quartier: null, meeting: null, responsable: null, contact: null, demo: true },
+  { id: "ceb-exemple-3", name: "CEB Saint Joseph (exemple)", quartier: null, meeting: null, responsable: null, contact: null, demo: true }
 ];

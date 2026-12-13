@@ -4,7 +4,7 @@
 
   SE.store.get("paroisse").then(function (p) {
     SE.render("#facts", p.identity.map(function (f) {
-      return '<div class="fact"><dt>' + SE.esc(f.label) + "</dt><dd>" + SE.val(f.value) +
+      return '<div class="fact"><dt>' + SE.esc(f.label) + "</dt><dd>" + (f.href && f.value ? '<a href="' + SE.esc(f.href) + '">' + SE.esc(f.value) + "</a>" : SE.val(f.value)) +
         (f.note ? "<small>" + SE.esc(f.note) + "</small>" : "") + "</dd></div>";
     }).join(""));
 

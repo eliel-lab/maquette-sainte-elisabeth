@@ -109,3 +109,21 @@ test("Administration de démonstration : les modifications s'appliquent aux cont
   assert.equal(C.boutique.products.find((p) => p.id === "bible").price, 6000, "le contenu d'origine est intact");
   assert.equal(C.annonces.items.some((a) => a.id === "p1"), false);
 });
+
+test("Les autres saints ont une image présente, une fête, un récit et une source", () => {
+  const fs = require("fs"), path = require("path");
+  const { SE: S } = loadSite(["assets/js/core/utils.js", "assets/js/content/patronne.js"]);
+  const list = S.content.patronne.autresSaints;
+  assert.ok(list.length >= 3);
+  for (const s of list) {
+    assert.ok(fs.existsSync(path.join(__dirname, "..", s.image.src)), s.id + " : image absente");
+    assert.ok(s.image.credit && s.feast && s.summary, s.id);
+    assert.ok(s.life.length >= 1, s.id);
+    assert.match(s.source.url, /^https:\/\//, s.id);
+  }
+});
+
+test("Le menu Annonces propose la paroisse, les mouvements et les CEB", () => {
+  const item = C.site.nav.find((n) => n.href === "annonces.html");
+  assert.equal(item.children.map((c) => c.href).join(" "), ["annonces.html#paroisse", "annonces.html#mouvements", "annonces.html#ceb"].join(" "));
+});

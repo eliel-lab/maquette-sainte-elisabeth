@@ -1,6 +1,6 @@
 /* ==========================================================================
    Composants de structure communs à toutes les pages :
-   bandeau de maquette, en-tête, menu mobile, pied de page, bouton WhatsApp,
+   bandeau de maquette, en-tête, menu mobile, pied de page, sous-menus,
    animations d'apparition.
    ========================================================================== */
 (function (SE) {
@@ -23,8 +23,29 @@
     var cur = currentPage();
     return site.nav.filter(function (item) { return cls === "mobile" || !item.more; }).map(function (item) {
       var active = item.href === cur ? ' aria-current="page"' : "";
-      return '<li><a href="' + item.href + '"' + active + ">" + SE.esc(item.label) + "</a></li>";
+      var link = '<a href="' + item.href + '"' + active + ">" + SE.esc(item.label) + "</a>";
+      if (!item.children) return "<li>" + link + "</li>";
+      var sub = '<ul class="sub-nav">' + item.children.map(function (c) {
+        return '<li><a href="' + c.href + '">' + SE.esc(c.label) + "</a></li>";
+      }).join("") + "</ul>";
+      if (cls === "mobile") return "<li>" + link + sub + "</li>";
+      /* Sous-menu déroulant : au survol, au clavier (focus) ou par le bouton flèche */
+      var id = "sub-" + item.href.replace(/\W/g, "");
+      return '<li class="has-sub">' + link +
+        '<button type="button" class="sub-toggle" aria-expanded="false" aria-controls="' + id + '" aria-label="Rubriques : ' + SE.esc(item.label) + '">' + SE.icon("chevronRight") + "</button>" +
+        sub.replace('<ul class="sub-nav">', '<ul class="sub-nav" id="' + id + '">') + "</li>";
     }).join("");
+  }
+
+  function initSubMenus() {
+    SE.$$(".has-sub").forEach(function (li) {
+      var btn = SE.$(".sub-toggle", li);
+      function set(open) { li.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open)); }
+      btn.addEventListener("click", function () { set(!li.classList.contains("is-open")); });
+      li.addEventListener("keydown", function (e) { if (e.key === "Escape" && li.classList.contains("is-open")) { set(false); btn.focus(); } });
+      document.addEventListener("click", function (e) { if (!li.contains(e.target)) set(false); });
+      SE.$$(".sub-nav a", li).forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    });
   }
 
   /* Temps liturgique du jour, calculé par core/liturgie.js */
@@ -82,16 +103,7 @@
       '<div class="footer-bottom"><span>Maquette non officielle proposée à la ' + SE.esc(site.fullName) + '. Contenus et photographies à valider par la paroisse.</span>' +
       '<span>Image : M. Albertinelli, <em>La Visitation</em> (1503), domaine public</span>' +
       '<span><a href="proposition.html">À propos de cette proposition</a></span><span><a href="#top">Haut de page</a></span></div>' +
-      "</div></footer>" +
-      /* Bouton WhatsApp de démonstration (numéro non encore communiqué) */
-      '<button class="wa-fab" type="button" aria-controls="wa-pop" aria-expanded="false" aria-label="Contacter la paroisse sur WhatsApp">' + SE.icon("whatsapp") + "</button>" +
-      '<div class="wa-pop" id="wa-pop" role="dialog" aria-label="WhatsApp" hidden>' +
-      "<h3>Écrire à la paroisse</h3>" +
-      (c.whatsapp
-        ? '<p>Le secrétariat vous répond sur WhatsApp.</p><a class="btn btn--primary" href="https://wa.me/' + SE.esc(c.whatsapp.replace(/\D/g, "")) + '" target="_blank" rel="noopener">' + SE.icon("whatsapp") + "Ouvrir WhatsApp</a>"
-        : "<p>Bouton de démonstration : le numéro WhatsApp officiel n'a pas encore été communiqué.</p><p>" + SE.tbc() + "</p>" +
-          '<a class="btn btn--ghost btn--sm" href="contact.html">Voir la page contact</a>') +
-      "</div>";
+      "</div></footer>";
   }
 
   function initHeader() {
@@ -147,25 +159,6 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  function initWhatsApp() {
-    var btn = SE.$(".wa-fab");
-    var pop = SE.$("#wa-pop");
-    btn.addEventListener("click", function () {
-      var willOpen = pop.hidden;
-      pop.hidden = !willOpen;
-      btn.setAttribute("aria-expanded", String(willOpen));
-    });
-    document.addEventListener("click", function (e) {
-      if (!pop.hidden && !e.target.closest("#wa-pop") && !e.target.closest(".wa-fab")) {
-        pop.hidden = true;
-        btn.setAttribute("aria-expanded", "false");
-      }
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !pop.hidden) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); }
-    });
-  }
-
   /* Sous-navigation : surligne la section visible */
   SE.initSubnav = function () {
     var links = SE.$$(".subnav a");
@@ -213,7 +206,7 @@
   SE.render("#site-header", header());
   SE.render("#site-footer", footer());
   initHeader();
-  initWhatsApp();
+  initSubMenus();
 
   document.addEventListener("DOMContentLoaded", function () {
     SE.hydrateIcons();

@@ -53,7 +53,11 @@ window.SE.content.site = {
     { href: "paroisse.html", label: "La paroisse" },
     { href: "sainte-elisabeth.html", label: "Sainte Élisabeth" },
     { href: "horaires.html", label: "Horaires" },
-    { href: "annonces.html", label: "Annonces" },
+    { href: "annonces.html", label: "Annonces", children: [
+      { href: "annonces.html#paroisse", label: "Annonces de la paroisse" },
+      { href: "annonces.html#mouvements", label: "Mouvements" },
+      { href: "annonces.html#ceb", label: "CEB" }
+    ] },
     { href: "mouvements.html", label: "Vie paroissiale" },
     { href: "boutique.html", label: "Boutique" },
     { href: "contact.html", label: "Contact" },
