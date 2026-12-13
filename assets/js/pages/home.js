@@ -39,7 +39,7 @@
   /* Actualités : la plus récente des nouvelles réelles à la une, puis trois titres */
   SE.store.get("actualites").then(function (a) {
     var list = a.articles.slice().sort(function (x, y) {
-      if (x.kind !== y.kind) return x.kind === "real" ? -1 : 1;
+      if ((x.kind === "demo") !== (y.kind === "demo")) return x.kind === "demo" ? 1 : -1;
       return y.date.localeCompare(x.date);
     });
     var lead = list[0];
@@ -72,4 +72,15 @@
     li("mail", "E-mail", c.email ? '<a href="mailto:' + SE.esc(c.email) + '">' + SE.esc(c.email) + "</a>" : SE.tbc()) +
     li("clock", "Secrétariat", SE.val(c.secretariatHours)));
   SE.ui.map(SE.$("#home-map"), c.mapQuery);
+
+  /* Parole du jour et dernières annonces */
+  var v = SE.parole.today();
+  SE.render("#home-parole", '<blockquote class="parole__text"><p>« ' + SE.esc(v.text) + ' »</p><cite>' + SE.esc(v.ref) + "</cite></blockquote>");
+  SE.store.get("annonces").then(function (an) {
+    var items = an.items.slice(0, 4);
+    SE.render("#home-annonces", items.map(function (a) {
+      return '<li><a href="annonces.html?groupe=' + encodeURIComponent(a.group) + "#" + SE.esc(a.id) + '"><span class="home-annonces__group">' + SE.esc(SE.groupLabel(a.group)) + "</span>" +
+        "<strong>" + SE.esc(a.title) + "</strong></a></li>";
+    }).join(""));
+  });
 })(window.SE);

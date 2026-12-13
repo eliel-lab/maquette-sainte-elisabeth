@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <!--#include head title="Administration (démonstration) — Paroisse Sainte-Élisabeth (maquette)" description="Prototype de l'espace d'administration : secrétariat et responsables de mouvements et de CEB. Démonstration sans compte ni serveur. Maquette non officielle." -->
+</head>
+<body>
+  <!--#include body-start -->
+
+  <main id="contenu">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Administration</nav>
+        <h1>Administration du site</h1>
+        <p>Le secrétariat et les responsables de mouvements et de CEB mettent le site à jour eux-mêmes, sans passer par un informaticien.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-label="Espace d'administration">
+      <div class="container">
+        <div class="notice mb-6">
+          <span data-icon="alert"></span>
+          <p><strong>Prototype de démonstration.</strong> Il n'y a ni vrai compte ni mot de passe : ce que vous modifiez reste uniquement dans ce navigateur et n'est visible que sur cet appareil. La version officielle aura des comptes personnels protégés, des droits limités à chaque rôle, et un serveur sécurisé.</p>
+        </div>
+        <div id="admin"></div>
+        <p class="visually-hidden" id="admin-live" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!--#include body-end -->
+
+  <!--#include scripts-core -->
+  <script src="assets/js/content/mouvements.js"></script>
+  <script src="assets/js/content/ceb.js"></script>
+  <script src="assets/js/content/horaires.js"></script>
+  <script src="assets/js/content/pretres.js"></script>
+  <script src="assets/js/content/actualites.js"></script>
+  <script src="assets/js/content/annonces.js"></script>
+  <script src="assets/js/content/boutique.js"></script>
+  <script src="assets/js/pages/responsables.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <!--#include head title="Disponibilité des prêtres — Paroisse Sainte-Élisabeth (maquette)" description="Permanences des prêtres, confessions et demande de rendez-vous. Maquette non officielle de la Paroisse Sainte-Élisabeth de Yopougon." -->
+</head>
+<body>
+  <!--#include body-start -->
+
+  <main id="contenu">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Disponibilité des prêtres</nav>
+        <h1>Rencontrer un prêtre</h1>
+        <p>Quand trouver un prêtre pour une confession, un conseil ou la préparation d'un sacrement, et comment demander un rendez-vous.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="w-title">
+      <div class="container">
+        <div class="notice mb-6">
+          <span data-icon="alert"></span>
+          <p><strong>Permanences d'exemple.</strong> Les jours et heures ci-dessous montrent le fonctionnement prévu ; ils ne sont pas réels. La paroisse les remplacera par ses vraies heures, et les tiendra à jour elle-même (absences, retraites).</p>
+        </div>
+        <div class="section-head">
+          <h2 id="w-title">La semaine</h2>
+        </div>
+        <ol class="week" id="week"></ol>
+        <h3 class="title-sm mt-2">Absences prévues</h3>
+        <ul class="plain-list" id="absences"></ul>
+      </div>
+    </section>
+
+    <section class="section section--ivory2" aria-labelledby="r-title">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2 id="r-title">Demander un rendez-vous</h2>
+            <p class="lead">Laissez votre demande : le secrétariat vous rappelle pour fixer l'heure avec le prêtre.</p>
+            <h3 class="title-sm">Les prêtres de la paroisse</h3>
+            <ul class="priest-list" id="priests"></ul>
+          </div>
+          <form class="form card" id="rdv-form" novalidate>
+            <div class="field">
+              <label for="rdv-name">Nom et prénom</label>
+              <input id="rdv-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="e-rdv-name">
+              <span class="field__error" id="e-rdv-name"></span>
+            </div>
+            <div class="form-row form-row--2">
+              <div class="field">
+                <label for="rdv-type">Motif</label>
+                <select id="rdv-type" name="type" aria-describedby="e-rdv-type"></select>
+                <span class="field__error" id="e-rdv-type"></span>
+              </div>
+              <div class="field">
+                <label for="rdv-priest">Prêtre</label>
+                <select id="rdv-priest" name="priest"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rdv-when">Moments qui vous conviennent <small>(facultatif)</small></label>
+              <input id="rdv-when" name="when" type="text" maxlength="120" placeholder="Ex. : mardi matin, jeudi après 16 h">
+            </div>
+            <button type="submit" class="btn btn--primary">Envoyer la demande (démonstration)</button>
+            <div class="form-status form-status--ok" id="rdv-status" role="status" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--#include body-end -->
+
+  <!--#include scripts-core -->
+  <script src="assets/js/content/pretres.js"></script>
+  <script src="assets/js/pages/pretres.js"></script>
+</body>
+</html>

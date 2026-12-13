@@ -21,7 +21,7 @@
 
   function navLinks(cls) {
     var cur = currentPage();
-    return site.nav.map(function (item) {
+    return site.nav.filter(function (item) { return cls === "mobile" || !item.more; }).map(function (item) {
       var active = item.href === cur ? ' aria-current="page"' : "";
       return '<li><a href="' + item.href + '"' + active + ">" + SE.esc(item.label) + "</a></li>";
     }).join("");
@@ -29,7 +29,7 @@
 
   /* Temps liturgique du jour, calculé par core/liturgie.js */
   function seasonLabel(cls) {
-    return SE.season ? '<span class="' + cls + '" title="Couleur liturgique du jour">' + SE.esc(SE.season.label) + "</span>" : "";
+    return SE.season ? '<a href="aujourdhui.html" class="' + cls + '" title="Temps liturgique du jour : voir la Parole du jour">' + SE.esc(SE.season.label) + "</a>" : "";
   }
 
   function header() {
@@ -60,12 +60,18 @@
       '<li><a href="paroisse.html">Notre paroisse</a></li>' +
       '<li><a href="paroisse.html#histoire">Notre histoire</a></li>' +
       '<li><a href="sainte-elisabeth.html">Sainte Élisabeth</a></li>' +
-      '<li><a href="mouvements.html">Mouvements</a></li></ul></div>' +
+      '<li><a href="mouvements.html">Mouvements</a></li>' +
+      '<li><a href="annonces.html#ceb">CEB</a></li>' +
+      '<li><a href="pretres.html">Rencontrer un prêtre</a></li></ul></div>' +
       "<div><h4>Pratique</h4><ul>" +
       '<li><a href="horaires.html">Horaires des messes</a></li>' +
       '<li><a href="horaires.html#sacrements">Sacrements</a></li>' +
+      '<li><a href="aujourdhui.html">Parole du jour</a></li>' +
+      '<li><a href="annonces.html">Annonces</a></li>' +
       '<li><a href="actualites.html">Actualités & agenda</a></li>' +
-      '<li><a href="galerie.html">Galerie</a></li></ul></div>' +
+      '<li><a href="galerie.html">Galerie</a></li>' +
+      '<li><a href="boutique.html">Boutique</a></li>' +
+      '<li><a href="responsables.html">Administration (démonstration)</a></li></ul></div>' +
       "<div><h4>Nous joindre</h4><ul>" +
       "<li>" + SE.esc(c.addressHint) + "</li>" +
       "<li>Tél. : " + (c.phone ? '<a href="tel:+225' + SE.esc(c.phone.replace(/\s/g, "")) + '">' + SE.esc(c.phone) + "</a>" : SE.tbc()) + "</li>" +

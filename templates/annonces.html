@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <!--#include head title="Annonces paroissiales — Paroisse Sainte-Élisabeth (maquette)" description="Annonces générales de la paroisse et annonces de chaque mouvement et CEB. Maquette non officielle de la Paroisse Sainte-Élisabeth de Yopougon." -->
+</head>
+<body>
+  <!--#include body-start -->
+
+  <main id="contenu">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Annonces</nav>
+        <h1>Annonces paroissiales</h1>
+        <p>Les annonces lues à la messe, à relire ou à écouter à tout moment : celles de toute la paroisse, et celles de chaque mouvement et de chaque CEB.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="a-title">
+      <div class="container container--narrow">
+        <div class="annonces-head">
+          <h2 id="a-title" class="visually-hidden">Liste des annonces</h2>
+          <div class="field">
+            <label for="group-select">Afficher</label>
+            <select id="group-select"></select>
+          </div>
+          <p class="annonces-head__count" id="count" aria-live="polite"></p>
+        </div>
+        <div class="notice notice--info mb-6">
+          <span data-icon="info"></span>
+          <p><strong>Rediffusion.</strong> Le bouton « Écouter » lit l'annonce à voix haute. La messe du dimanche, annonces comprises, peut être revue sur la page Facebook officielle. <span id="replay"></span></p>
+        </div>
+        <ol class="annonces" id="annonces"></ol>
+      </div>
+    </section>
+
+    <section class="section section--ivory2" id="ceb" aria-labelledby="c-title">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <h2 id="c-title">Communautés ecclésiales de base</h2>
+          <p>Chaque CEB rassemble les fidèles d'un quartier pour prier, partager l'Évangile et s'entraider. La liste officielle des CEB de la paroisse reste à communiquer : les fiches ci-dessous sont des exemples.</p>
+        </div>
+        <ul class="ceb-list" id="ceb-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!--#include body-end -->
+
+  <!--#include scripts-core -->
+  <script src="assets/js/content/mouvements.js"></script>
+  <script src="assets/js/content/ceb.js"></script>
+  <script src="assets/js/content/annonces.js"></script>
+  <script src="assets/js/components/cards.js"></script>
+  <script src="assets/js/pages/annonces.js"></script>
+</body>
+</html>

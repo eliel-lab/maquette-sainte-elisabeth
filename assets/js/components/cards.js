@@ -10,6 +10,7 @@
   function kindTag(item) {
     if (item.kind === "demo") return '<span class="demo-tag">' + SE.icon("info") + "Contenu fictif</span>";
     if (item.kind === "real") return '<span class="source-tag">' + SE.icon("check") + "Sourcé</span>";
+    if (item.kind === "proto") return '<span class="demo-tag">' + SE.icon("edit") + "Publié depuis l'administration (démonstration)</span>";
     return "";
   }
   SE.ui.kindTag = kindTag;
@@ -56,7 +57,9 @@
       "<div><dt>Contact</dt><dd>" + SE.val(m.contact) + "</dd></div>" +
       (m.statusNote ? "<div><dt>État des informations</dt><dd>" + SE.esc(m.statusNote) +
         (m.source ? ' — <a href="' + SE.esc(m.source.url) + '" target="_blank" rel="noopener">' + SE.esc(m.source.label) + "</a>" : "") + "</dd></div>" : "") +
-      "</dl></div></details>";
+      "</dl>" +
+      '<p><a class="link-arrow" href="annonces.html?groupe=' + encodeURIComponent(m.id) + '">Annonces de ce groupe</a></p>' +
+      "</div></details>";
   };
 
   /* Fenêtre de lecture d'un article */

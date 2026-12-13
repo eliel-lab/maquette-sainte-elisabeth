@@ -58,6 +58,41 @@ window.SE = window.SE || {};
     return { id: id, label: SEASONS[id].label, color: SEASONS[id].color };
   };
 
+  /* Grandes fêtes de l'année liturgique (calendrier romain général).
+     La date de la fête patronale reste à confirmer par la paroisse. */
+  SE.feasts = function (year) {
+    var e = easter(year);
+    var advent = firstAdventSunday(year);
+    return [
+      { date: new Date(year, 0, 1), name: "Sainte Marie, Mère de Dieu" },
+      { date: addDays(e, -46), name: "Mercredi des Cendres" },
+      { date: addDays(e, -7), name: "Dimanche des Rameaux et de la Passion" },
+      { date: addDays(e, -3), name: "Jeudi saint" },
+      { date: addDays(e, -2), name: "Vendredi saint" },
+      { date: e, name: "Pâques, Résurrection du Seigneur" },
+      { date: addDays(e, 39), name: "Ascension du Seigneur" },
+      { date: addDays(e, 49), name: "Pentecôte" },
+      { date: addDays(e, 56), name: "Sainte Trinité" },
+      { date: new Date(year, 4, 31), name: "Visitation de la Vierge Marie" },
+      { date: new Date(year, 7, 15), name: "Assomption de la Vierge Marie" },
+      { date: new Date(year, 10, 1), name: "Toussaint" },
+      { date: new Date(year, 10, 5), name: "Saints Zacharie et Élisabeth", patronal: true },
+      { date: addDays(advent, -7), name: "Le Christ, Roi de l'univers" },
+      { date: advent, name: "1er dimanche de l'Avent" },
+      { date: new Date(year, 11, 8), name: "Immaculée Conception" },
+      { date: new Date(year, 11, 25), name: "Noël, Nativité du Seigneur" }
+    ].sort(function (a, b) { return a.date - b.date; });
+  };
+
+  /* Les n prochaines fêtes à partir d'une date (aujourd'hui compris) */
+  SE.upcomingFeasts = function (date, n) {
+    var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    var all = SE.feasts(d.getFullYear()).concat(SE.feasts(d.getFullYear() + 1));
+    return all.filter(function (f) { return f.date >= d; }).slice(0, n || 5).map(function (f) {
+      return { date: f.date, name: f.name, patronal: !!f.patronal, days: Math.round((f.date - d) / 86400000) };
+    });
+  };
+
   SE.season = SE.liturgicalSeason(new Date());
   document.documentElement.setAttribute("data-season", SE.season.id);
 })(window.SE);

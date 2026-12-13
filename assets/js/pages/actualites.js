@@ -4,11 +4,11 @@
 
   SE.store.get("actualites").then(function (a) {
     var articles = a.articles.slice().sort(function (x, y) { return y.date.localeCompare(x.date); });
-    var featured = articles.filter(function (x) { return x.kind === "real"; })[0] || articles[0];
+    var featured = articles.filter(function (x) { return x.kind !== "demo"; })[0] || articles[0];
     var rest = articles.filter(function (x) { return x !== featured; });
     /* Les vraies nouvelles d'abord ; les exemples fictifs dans une partie séparée */
-    var real = rest.filter(function (x) { return x.kind === "real"; });
-    var demo = rest.filter(function (x) { return x.kind !== "real"; });
+    var real = rest.filter(function (x) { return x.kind !== "demo"; });
+    var demo = rest.filter(function (x) { return x.kind === "demo"; });
     var ordered = real.concat(demo);
 
     SE.render("#featured",
@@ -28,7 +28,7 @@
       SE.$$(".news-card", list).forEach(function (card, i) {
         var hide = filter !== "*" && ordered[i].category !== filter;
         card.hidden = hide;
-        if (!hide) { shown++; if (ordered[i].kind !== "real") demoShown++; }
+        if (!hide) { shown++; if (ordered[i].kind === "demo") demoShown++; }
       });
       if (demoTitle) demoTitle.hidden = demoShown === 0;
       empty.hidden = shown > 0;

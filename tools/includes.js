@@ -74,9 +74,12 @@ const partials = {
       "assets/js/core/liturgie.js",
       "assets/js/core/icons.js",
       "assets/js/core/utils.js",
+      "assets/js/components/proto.js",
       "assets/js/core/art.js",
       "assets/js/content/site.js",
-      "assets/js/components/layout.js"
+      "assets/js/content/parole.js",
+      "assets/js/components/layout.js",
+      "assets/js/components/notify.js"
     ].map((src) => '<script src="' + src + '"></script>').join("\n  ");
   }
 };

@@ -516,3 +516,5 @@ body.nav-open { overflow: hidden; }
 }
 .site-footer .tbc { color: var(--on-green-2); border-color: var(--on-green-2); }
 .field--check .field__error { grid-column: 2; }
+a.header-season, a.mobile-nav__season { text-decoration: none; }
+a.header-season:hover, a.mobile-nav__season:hover { color: var(--ink); text-decoration: underline; }

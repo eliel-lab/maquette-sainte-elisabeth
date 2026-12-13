@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <!--#include head title="Aujourd'hui dans l'Église — Paroisse Sainte-Élisabeth (maquette)" description="Temps liturgique du jour, Parole du jour et prochaines fêtes, avec notification quotidienne. Maquette non officielle de la Paroisse Sainte-Élisabeth de Yopougon." -->
+</head>
+<body>
+  <!--#include body-start -->
+
+  <main id="contenu">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Aujourd'hui</nav>
+        <h1>Aujourd'hui dans l'Église</h1>
+        <p>Nous sommes le <span id="today-date">jour</span>. Le temps liturgique, la Parole du jour et les prochaines fêtes, calculés automatiquement chaque jour.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="t-title">
+      <div class="container">
+        <div class="today-grid">
+          <div class="today-season" aria-labelledby="t-title">
+            <p class="rubric" id="t-title">Le temps liturgique</p>
+            <div id="today-season"></div>
+          </div>
+          <div class="parole">
+            <h2 class="rubric" id="p-title">Parole du jour</h2>
+            <div id="parole"></div>
+            <div class="notif" aria-live="polite">
+              <h3 class="title-sm">Recevoir la Parole chaque jour</h3>
+              <p>Activez les notifications : la Parole du jour s'affiche sur votre téléphone ou votre ordinateur, sans rien installer.</p>
+              <div id="notif"></div>
+              <p class="notif__note">Maquette : la notification arrive lors de votre première visite de la journée. Dans la version officielle, elle sera envoyée chaque matin à l'heure choisie par la paroisse, même site fermé.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ivory2" aria-labelledby="f-title">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <h2 id="f-title">Les prochaines fêtes</h2>
+          <p>Grandes fêtes du calendrier romain général, calculées pour l'année en cours.</p>
+        </div>
+        <ul class="feasts" id="feasts"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!--#include body-end -->
+
+  <!--#include scripts-core -->
+  <script src="assets/js/pages/aujourdhui.js"></script>
+</body>
+</html>

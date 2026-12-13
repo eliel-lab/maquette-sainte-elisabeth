@@ -53,9 +53,15 @@ window.SE.content.site = {
     { href: "paroisse.html", label: "La paroisse" },
     { href: "sainte-elisabeth.html", label: "Sainte Élisabeth" },
     { href: "horaires.html", label: "Horaires" },
+    { href: "annonces.html", label: "Annonces" },
     { href: "mouvements.html", label: "Vie paroissiale" },
-    { href: "actualites.html", label: "Actualités" },
-    { href: "galerie.html", label: "Galerie" },
-    { href: "contact.html", label: "Contact" }
+    { href: "boutique.html", label: "Boutique" },
+    { href: "contact.html", label: "Contact" },
+    /* more: true = seulement dans le menu mobile et le pied de page */
+    { href: "aujourdhui.html", label: "Aujourd'hui", more: true },
+    { href: "pretres.html", label: "Rencontrer un prêtre", more: true },
+    { href: "actualites.html", label: "Actualités", more: true },
+    { href: "galerie.html", label: "Galerie", more: true },
+    { href: "responsables.html", label: "Administration (démo)", more: true }
   ]
 };

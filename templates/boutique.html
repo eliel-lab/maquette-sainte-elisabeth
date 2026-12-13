@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <!--#include head title="Boutique paroissiale (simulation) — Paroisse Sainte-Élisabeth (maquette)" description="Simulation de boutique paroissiale : objets de piété, livres, intentions de messe et dons. Aucun paiement. Maquette non officielle." -->
+</head>
+<body>
+  <!--#include body-start -->
+
+  <main id="contenu">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Boutique</nav>
+        <h1>Boutique paroissiale</h1>
+        <p>Objets de piété, livres, intentions de messe et dons pour la paroisse, à commander en ligne et à retirer au secrétariat.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="b-title">
+      <div class="container">
+        <div class="notice mb-6">
+          <span data-icon="alert"></span>
+          <p><strong>Simulation.</strong> Les articles et les prix sont fictifs. Aucun paiement n'est demandé ni effectué, et aucune commande n'est transmise. La paroisse choisira ses articles, ses prix et ses modes de paiement.</p>
+        </div>
+        <div class="shop">
+          <div>
+            <h2 id="b-title" class="visually-hidden">Articles</h2>
+            <div class="chips" id="shop-filters" role="group" aria-label="Filtrer par catégorie"></div>
+            <ul class="products" id="products"></ul>
+          </div>
+          <aside class="cart" aria-labelledby="cart-title">
+            <h2 class="title-sm" id="cart-title">Panier <span class="cart__badge" id="cart-count">0</span></h2>
+            <ul class="cart__items" id="cart-items"></ul>
+            <p class="cart__total"><span>Total</span><strong id="cart-total"></strong></p>
+            <p class="visually-hidden" id="cart-live" aria-live="polite"></p>
+            <form class="form" id="order-form" novalidate>
+              <div class="field">
+                <label for="order-name">Nom et prénom</label>
+                <input id="order-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="e-order-name">
+                <span class="field__error" id="e-order-name"></span>
+              </div>
+              <fieldset class="field">
+                <legend>Mode de paiement envisagé</legend>
+                <div id="pay-modes"></div>
+              </fieldset>
+              <button type="submit" class="btn btn--primary" id="checkout" disabled>Commander (simulation)</button>
+              <div class="form-status form-status--ok" id="order-status" role="status" hidden></div>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--#include body-end -->
+
+  <!--#include scripts-core -->
+  <script src="assets/js/content/boutique.js"></script>
+  <script src="assets/js/components/gallery.js"></script>
+  <script src="assets/js/pages/boutique.js"></script>
+</body>
+</html>
