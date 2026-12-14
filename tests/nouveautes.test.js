@@ -123,7 +123,8 @@ test("Les autres saints ont une image présente, une fête, un récit et une sou
   }
 });
 
-test("Le menu Annonces propose la paroisse, les mouvements et les CEB", () => {
-  const item = C.site.nav.find((n) => n.href === "annonces.html");
-  assert.equal(item.children.map((c) => c.href).join(" "), ["annonces.html#paroisse", "annonces.html#mouvements", "annonces.html#ceb"].join(" "));
+test("Annonces, Mouvements et CEB sont au premier niveau du menu", () => {
+  const top = C.site.nav.filter((n) => !n.more).map((n) => n.href).join(" ");
+  assert.ok(top.includes("annonces.html mouvements.html ceb.html"), top);
+  assert.ok(!C.site.nav.find((n) => n.href === "annonces.html").children, "le sous-menu d'Annonces doit avoir disparu");
 });

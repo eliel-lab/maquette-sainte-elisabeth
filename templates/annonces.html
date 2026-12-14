@@ -11,53 +11,22 @@
       <div class="container">
         <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Annonces</nav>
         <h1>Annonces paroissiales</h1>
-        <p>Les annonces lues à la messe, à relire ou à écouter à tout moment : d'abord celles de toute la paroisse, puis celles de chaque mouvement et de chaque CEB.</p>
+        <p>Les annonces lues à la messe, à relire ou à écouter à tout moment. Le filtre permet de voir aussi celles des mouvements et des CEB.</p>
       </div>
     </header>
 
-    <nav class="subnav" aria-label="Rubriques des annonces">
-      <div class="container">
-        <ul>
-          <li><a href="#paroisse">Annonces de la paroisse</a></li>
-          <li><a href="#mouvements">Mouvements et groupes de prière</a></li>
-          <li><a href="#ceb">CEB</a></li>
-        </ul>
-      </div>
-    </nav>
-
-    <section class="section" id="paroisse" aria-labelledby="p-title">
+    <section class="section" aria-labelledby="ann-title">
       <div class="container container--narrow">
-        <div class="section-head">
-          <h2 id="p-title">Annonces de la paroisse</h2>
-          <p>Les annonces pour toute la communauté paroissiale.</p>
-        </div>
         <div class="notice notice--info mb-6">
           <span data-icon="info"></span>
           <p><strong>Rediffusion.</strong> Le bouton « Écouter » lit l'annonce à voix haute. La messe du dimanche, annonces comprises, peut être revue sur la page Facebook officielle. <span id="replay"></span></p>
         </div>
-        <div id="annonces-paroisse"></div>
-      </div>
-    </section>
-
-    <section class="section section--ivory2" id="mouvements" aria-labelledby="m-title">
-      <div class="container container--narrow">
+        <div class="chips" id="ann-filters" role="group" aria-label="Choisir les annonces à afficher"></div>
         <div class="section-head">
-          <h2 id="m-title">Mouvements et groupes de prière</h2>
-          <p>Touchez un mouvement ou un groupe de prière pour voir ses annonces et le contact de ses responsables.</p>
+          <h2 id="ann-title">Annonces de la paroisse</h2>
         </div>
-        <div class="tiles-groups" id="mvt-tiles"></div>
-        <div id="mvt-info" class="group-detail" tabindex="-1" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section class="section" id="ceb" aria-labelledby="c-title">
-      <div class="container container--narrow">
-        <div class="section-head">
-          <h2 id="c-title">Communautés ecclésiales de base (CEB)</h2>
-          <p>Chaque CEB rassemble les fidèles d'un quartier pour prier, partager l'Évangile et s'entraider. Touchez une CEB pour voir ses informations et ses annonces. La liste officielle reste à communiquer : les fiches ci-dessous sont des exemples.</p>
-        </div>
-        <div class="tiles-groups" id="ceb-tiles"></div>
-        <div id="ceb-info" class="group-detail" tabindex="-1" aria-live="polite"></div>
+        <div id="ann-list" aria-live="polite"></div>
+        <p class="ann-more">Les annonces de chaque groupe se trouvent aussi dans sa fiche : <a href="mouvements.html">Mouvements et groupes de prière</a> · <a href="ceb.html">CEB</a></p>
       </div>
     </section>
   </main>
@@ -69,6 +38,7 @@
   <script src="assets/js/content/ceb.js"></script>
   <script src="assets/js/content/annonces.js"></script>
   <script src="assets/js/components/cards.js"></script>
+  <script src="assets/js/components/groups.js"></script>
   <script src="assets/js/pages/annonces.js"></script>
 </body>
 </html>

@@ -513,27 +513,56 @@
 .radio input { width: 1.1rem; height: 1.1rem; min-height: 0; padding: 0; flex: none; accent-color: var(--green-800); }
 
 /* --- Annonces : fiche d'un mouvement ou d'une CEB choisie ------------------------- */
-/* Grilles de cartes des mouvements, groupes de prière et CEB */
-.tiles-groups { display: grid; gap: var(--space-5); margin-bottom: var(--space-6); }
-.tiles-group__title { font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 0.6rem; }
-.group-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr)); gap: 0.6rem; }
-.group-tile {
-  width: 100%; min-height: 4.5rem; height: 100%;
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 0.35rem;
-  padding: 0.85rem 1rem; text-align: left; cursor: pointer;
-  background: var(--white); color: var(--ink);
-  border: 1px solid var(--line-strong); border-radius: var(--radius);
-  font: inherit; transition: border-color .15s, box-shadow .15s, background .15s;
+/* Tableaux des mouvements et des CEB (un tableau par famille ou par secteur) */
+.gtable-tools { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: var(--space-6); }
+.gtable-search { flex: 1 1 18rem; max-width: 26rem; margin: 0; }
+.gtable-tools__aside { margin: 0; font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-2); }
+.gtable-list { display: grid; gap: var(--space-7, 2.5rem); }
+.gtable-block { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.gtable-block__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.1rem 1.4rem; background: var(--green-900); color: var(--paper); border-bottom: 3px solid var(--gold); }
+.gtable-block__head h2 { margin: 0; color: var(--paper); font-size: var(--fs-xl, 1.6rem); }
+.gtable-block__num { color: var(--gold-soft); }
+.gtable-block__head p { margin: 0.2rem 0 0; color: var(--on-green); font-family: var(--font-ui); font-size: var(--fs-sm); }
+.gtable-block__count { font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 700; color: var(--gold-soft); border: 1px solid rgba(252, 251, 248, 0.3); border-radius: 999px; padding: 0.2rem 0.75rem; }
+.gtable { width: 100%; border-collapse: collapse; }
+.gtable th { text-align: left; font-family: var(--font-ui); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); background: var(--paper-2); padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); }
+.gtable td { padding: 1rem; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.gtable tbody tr:last-child td { border-bottom: 0; }
+.gtable tbody tr:hover { background: var(--season-soft); }
+.gtable td:first-child { width: 30%; }
+.gtable .sigle { display: inline-block; font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; color: var(--rubric); background: var(--paper-2); border-radius: var(--radius-sm); padding: 0.1rem 0.45rem; margin-bottom: 0.3rem; }
+.gtable__name { display: block; font-family: var(--font-ui); font-size: 1.05rem; margin-bottom: 0.35rem; }
+.gtable__count { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-3); white-space: nowrap; }
+.gtable__count.has-news { color: var(--ink); font-weight: 600; }
+.gtable__action { text-align: right; white-space: nowrap; }
+.gtable-empty { font-family: var(--font-ui); color: var(--ink-2); padding: 1.5rem; text-align: center; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+/* Petit écran : chaque ligne devient une carte */
+@media (max-width: 759px) {
+  .gtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .gtable, .gtable tbody, .gtable tr, .gtable td { display: block; width: 100%; }
+  .gtable tr { padding: 1rem 1.1rem; border-bottom: 1px solid var(--line); }
+  .gtable tbody tr:last-child { border-bottom: 0; }
+  .gtable td { padding: 0.2rem 0; border: 0; }
+  .gtable td:first-child { width: 100%; }
+  .gtable td[data-label]:not(:first-child)::before { content: attr(data-label) " : "; font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 700; color: var(--ink-2); }
+  .gtable__action { text-align: left; padding-top: 0.6rem !important; }
+  .gtable__action .btn { width: 100%; justify-content: center; min-height: 44px; }
 }
-.group-tile:hover { border-color: var(--ink-2); }
-.group-tile:focus-visible { outline: 3px solid var(--season); outline-offset: 2px; }
-.group-tile[aria-pressed="true"] { border-color: var(--season); box-shadow: inset 0 0 0 2px var(--season); background: var(--season-soft); }
-.group-tile__name { font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
-.group-tile__sub { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-2); }
-.group-tile__count { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-3); }
-.group-tile__count.has-news { color: var(--ink); font-weight: 600; }
-.group-detail { scroll-margin-top: calc(var(--top-h, 4rem) + 1rem); }
-.group-detail:focus { outline: none; }
+/* Fiche « Détails » d'un mouvement ou d'une CEB */
+.group-dialog { width: min(46rem, calc(100% - 2rem)); max-height: 90vh; padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--paper); color: var(--ink); overflow-y: auto; }
+.group-dialog::backdrop { background: rgba(23, 33, 27, 0.6); }
+.group-dialog__inner { position: relative; }
+.group-dialog__head { padding: 1.4rem 4rem 1.2rem 1.5rem; background: var(--green-900); color: var(--paper); border-bottom: 3px solid var(--gold); }
+.group-dialog__head h2 { margin: 0.15rem 0 0.6rem; color: var(--paper); }
+.group-dialog__kicker { margin: 0; font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--gold-soft); }
+.group-dialog__close { position: absolute; top: 0.9rem; right: 0.9rem; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius); border: 1px solid rgba(252, 251, 248, 0.35); background: transparent; color: var(--paper); cursor: pointer; }
+.group-dialog__close svg { width: 20px; height: 20px; }
+.group-dialog__body { padding: 1.4rem 1.5rem 1.6rem; }
+.group-dialog__note { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-2); margin: 1rem 0 0; }
+.group-dialog__sub { margin: 1.6rem 0 0.2rem; font-size: var(--fs-lg); display: flex; align-items: baseline; gap: 0.75rem; }
+.group-dialog__sub span { font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 400; color: var(--ink-3); }
+.chip__count { opacity: .7; font-variant-numeric: tabular-nums; }
+.ann-more { margin-top: var(--space-6); font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-2); }
 .group-card { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--season); border-radius: var(--radius); padding: 1.1rem 1.25rem; margin-bottom: var(--space-5); }
 .group-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
 .group-card__head h3 { font-size: var(--fs-lg); margin: 0; }
@@ -568,4 +597,4 @@
 @media (min-width: 760px) {
   .saint-dialog__inner { grid-template-columns: 260px 1fr; }
   .saint-dialog__inner > img { height: 100%; min-height: 360px; }
-}
+}.group-dialog__head .status { background: var(--paper); border-radius: 999px; padding: 0.15rem 0.6rem; }

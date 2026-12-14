@@ -82,7 +82,7 @@
       '<li><a href="paroisse.html#histoire">Notre histoire</a></li>' +
       '<li><a href="sainte-elisabeth.html">Sainte Élisabeth</a></li>' +
       '<li><a href="mouvements.html">Mouvements</a></li>' +
-      '<li><a href="annonces.html#ceb">CEB</a></li>' +
+      '<li><a href="ceb.html">CEB</a></li>' +
       '<li><a href="pretres.html">Rencontrer un prêtre</a></li></ul></div>' +
       "<div><h4>Pratique</h4><ul>" +
       '<li><a href="horaires.html">Horaires des messes</a></li>' +

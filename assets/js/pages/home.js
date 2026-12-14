@@ -66,7 +66,7 @@
 
   SE.store.get("mouvements").then(function (m) {
     SE.render("#home-movements", m.map(function (x) {
-      return '<li><a href="mouvements.html#' + SE.esc(x.id) + '">' + SE.esc(x.short) + "</a></li>";
+      return '<li><a href="' + (x.id === "ceb" ? "ceb.html" : "mouvements.html#" + SE.esc(x.id)) + '">' + SE.esc(x.short) + "</a></li>";
     }).join(""));
   });
 

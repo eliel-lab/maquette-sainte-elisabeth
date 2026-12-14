@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr" class="no-js">
 <head>
-  <!--#include head title="Vie paroissiale et mouvements — Paroisse Sainte-Élisabeth (maquette)" description="Mouvements, services et associations de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle." -->
+  <!--#include head title="Mouvements et groupes de prière — Paroisse Sainte-Élisabeth (maquette)" description="Mouvements, services et associations de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle." -->
 </head>
 <body>
   <!--#include body-start -->
@@ -9,9 +9,9 @@
   <main id="contenu">
     <header class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Vie paroissiale</nav>
-        <h1>Vie paroissiale et mouvements</h1>
-        <p>Évangélisation, jeunesse, prière, liturgie, communautés de quartier : autant de chemins pour vivre sa foi ensemble et servir.</p>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Mouvements</nav>
+        <h1>Mouvements et groupes de prière</h1>
+        <p>Jeunesse, prière, évangélisation, liturgie et chant : autant de chemins pour vivre sa foi ensemble et servir. Touchez « Détails » pour voir la fiche, le contact et les annonces d'un groupe.</p>
       </div>
     </header>
 
@@ -27,8 +27,15 @@
             <p>Les présentations générales décrivent le mouvement tel qu'il existe dans l'Église ; les informations propres à la paroisse (responsables, horaires, contacts) seront fournies par chaque mouvement.</p>
           </div>
         </div>
-        <div class="chips" id="mov-filters" aria-label="Filtrer par domaine"></div>
-        <div class="movement-list" id="movements"></div>
+        <div class="gtable-tools">
+          <div class="field gtable-search">
+            <label for="mvt-search">Rechercher un mouvement ou un groupe</label>
+            <input type="search" id="mvt-search" placeholder="Ex. : JEC, Légion de Marie, chorale…" autocomplete="off">
+          </div>
+          <p class="gtable-tools__aside">Les communautés de quartier ont leur page : <a class="link-arrow" href="ceb.html">Communautés ecclésiales de base (CEB)</a></p>
+        </div>
+        <div id="mvt-tables" class="gtable-list"></div>
+        <p id="mvt-empty" class="gtable-empty" hidden aria-live="polite"></p>
       </div>
     </section>
 
@@ -52,7 +59,8 @@
   <script src="assets/js/content/mouvements.js"></script>
   <script src="assets/js/content/ceb.js"></script>
   <script src="assets/js/components/cards.js"></script>
-  <script src="assets/js/components/gallery.js"></script>
+  <script src="assets/js/content/annonces.js"></script>
+  <script src="assets/js/components/groups.js"></script>
   <script src="assets/js/pages/mouvements.js"></script>
 </body>
 </html>
