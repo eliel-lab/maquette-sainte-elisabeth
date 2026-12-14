@@ -7,6 +7,14 @@
   SE.render("#hero-slogan", "« " + SE.esc(site.slogan.main) + " " + SE.esc(site.slogan.second) + " »" +
     (site.slogan.confirmed ? "" : ' <span class="tbc">Slogan à confirmer</span>'));
 
+  /* Temps liturgique du jour, bien visible dès l'ouverture (calculé par core/liturgie.js) */
+  if (SE.season) {
+    SE.render("#hero-season",
+      '<a href="aujourdhui.html"><span class="hero__season-dot" aria-hidden="true"></span>' +
+      '<span>Nous sommes dans le <strong>' + SE.esc(SE.season.label) + "</strong>" +
+      '<small>Couleur liturgique : ' + SE.esc(SE.season.color) + " · Parole du jour</small></span></a>");
+  }
+
   /* « Ce week-end » : horaires regroupés par jour, directement dans l'en-tête */
   SE.store.get("horaires").then(function (h) {
     var g = h.groups.filter(function (x) { return x.id === "dominicales"; })[0];
@@ -23,7 +31,7 @@
     }).join("");
     SE.render("#quick-times",
       '<div class="weekend__head"><h2 id="weekend-title">Messes du week-end</h2>' +
-      (SE.season ? '<span class="weekend__season">' + SE.esc(SE.season.label) + "</span>" : "") + "</div>" +
+      "</div>" +
       "<dl>" + rows + "</dl>" +
       (g.source ? '<p class="weekend__source">' + SE.esc(g.source) + "</p>" : "") +
       '<div class="btn-row"><a class="btn btn--primary btn--sm" href="horaires.html">Tous les horaires</a>' +

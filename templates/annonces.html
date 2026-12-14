@@ -19,7 +19,7 @@
       <div class="container">
         <ul>
           <li><a href="#paroisse">Annonces de la paroisse</a></li>
-          <li><a href="#mouvements">Mouvements</a></li>
+          <li><a href="#mouvements">Mouvements et groupes de prière</a></li>
           <li><a href="#ceb">CEB</a></li>
         </ul>
       </div>
@@ -42,14 +42,11 @@
     <section class="section section--ivory2" id="mouvements" aria-labelledby="m-title">
       <div class="container container--narrow">
         <div class="section-head">
-          <h2 id="m-title">Annonces des mouvements</h2>
-          <p>Choisissez un mouvement ou un service pour voir ses annonces et le contact de ses responsables.</p>
+          <h2 id="m-title">Mouvements et groupes de prière</h2>
+          <p>Touchez un mouvement ou un groupe de prière pour voir ses annonces et le contact de ses responsables.</p>
         </div>
-        <div class="field group-pick">
-          <label for="mvt-select">Mouvement</label>
-          <select id="mvt-select"></select>
-        </div>
-        <div id="mvt-info" aria-live="polite"></div>
+        <div class="tiles-groups" id="mvt-tiles"></div>
+        <div id="mvt-info" class="group-detail" tabindex="-1" aria-live="polite"></div>
       </div>
     </section>
 
@@ -57,13 +54,10 @@
       <div class="container container--narrow">
         <div class="section-head">
           <h2 id="c-title">Communautés ecclésiales de base (CEB)</h2>
-          <p>Chaque CEB rassemble les fidèles d'un quartier pour prier, partager l'Évangile et s'entraider. Choisissez une CEB pour voir ses informations et ses annonces. La liste officielle reste à communiquer : les fiches ci-dessous sont des exemples.</p>
+          <p>Chaque CEB rassemble les fidèles d'un quartier pour prier, partager l'Évangile et s'entraider. Touchez une CEB pour voir ses informations et ses annonces. La liste officielle reste à communiquer : les fiches ci-dessous sont des exemples.</p>
         </div>
-        <div class="field group-pick">
-          <label for="ceb-select">CEB</label>
-          <select id="ceb-select"></select>
-        </div>
-        <div id="ceb-info" aria-live="polite"></div>
+        <div class="tiles-groups" id="ceb-tiles"></div>
+        <div id="ceb-info" class="group-detail" tabindex="-1" aria-live="polite"></div>
       </div>
     </section>
   </main>

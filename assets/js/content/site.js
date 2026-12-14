@@ -55,7 +55,7 @@ window.SE.content.site = {
     { href: "horaires.html", label: "Horaires" },
     { href: "annonces.html", label: "Annonces", children: [
       { href: "annonces.html#paroisse", label: "Annonces de la paroisse" },
-      { href: "annonces.html#mouvements", label: "Mouvements" },
+      { href: "annonces.html#mouvements", label: "Mouvements et groupes de prière" },
       { href: "annonces.html#ceb", label: "CEB" }
     ] },
     { href: "mouvements.html", label: "Vie paroissiale" },

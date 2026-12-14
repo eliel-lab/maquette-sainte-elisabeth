@@ -28,11 +28,11 @@
       var sub = '<ul class="sub-nav">' + item.children.map(function (c) {
         return '<li><a href="' + c.href + '">' + SE.esc(c.label) + "</a></li>";
       }).join("") + "</ul>";
-      if (cls === "mobile") return "<li>" + link + sub + "</li>";
-      /* Sous-menu déroulant : au survol, au clavier (focus) ou par le bouton flèche */
-      var id = "sub-" + item.href.replace(/\W/g, "");
-      return '<li class="has-sub">' + link +
-        '<button type="button" class="sub-toggle" aria-expanded="false" aria-controls="' + id + '" aria-label="Rubriques : ' + SE.esc(item.label) + '">' + SE.icon("chevronRight") + "</button>" +
+      /* Sous-menu déroulant : au survol, au clavier (focus) ou par le bouton flèche.
+         Sur mobile, il reste replié tant qu'on ne touche pas la flèche. */
+      var id = (cls === "mobile" ? "msub-" : "sub-") + item.href.replace(/\W/g, "");
+      return '<li class="has-sub">' + (cls === "mobile" ? '<div class="has-sub__row">' + link : link) +
+        '<button type="button" class="sub-toggle" aria-expanded="false" aria-controls="' + id + '" aria-label="Rubriques : ' + SE.esc(item.label) + '">' + SE.icon("chevronRight") + "</button>" + (cls === "mobile" ? "</div>" : "") +
         sub.replace('<ul class="sub-nav">', '<ul class="sub-nav" id="' + id + '">') + "</li>";
     }).join("");
   }

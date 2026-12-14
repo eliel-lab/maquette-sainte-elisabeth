@@ -1,4 +1,4 @@
-/* Page « Annonces » : d'abord la paroisse, puis un mouvement choisi, puis une CEB choisie */
+/* Page « Annonces » : la paroisse, puis les mouvements et groupes de prière, puis les CEB (grilles de cartes) */
 (function (SE) {
   "use strict";
 
@@ -66,31 +66,72 @@
     ], itemsOf(c.id)));
   }
 
-  /* Listes de choix : le premier groupe qui a des annonces est présenté par défaut */
-  function fill(select, groups, label) {
-    select.innerHTML = groups.map(function (g) {
-      return '<option value="' + SE.esc(g.id) + '">' + SE.esc(label(g)) + "</option>";
-    }).join("");
-    var withNews = groups.filter(function (g) { return itemsOf(g.id).length; })[0];
-    if (withNews) select.value = withNews.id;
+  /* Grilles de cartes : une carte par groupe, rangées par domaine.
+     Le premier groupe qui a des annonces est présenté par défaut. */
+  function tile(g, sub) {
+    var n = itemsOf(g.id).length;
+    return '<li><button type="button" class="group-tile" data-group="' + SE.esc(g.id) + '" aria-pressed="false">' +
+      '<span class="group-tile__name">' + SE.esc(g.short || g.name) + "</span>" +
+      (sub ? '<span class="group-tile__sub">' + SE.esc(sub) + "</span>" : "") +
+      '<span class="group-tile__count' + (n ? " has-news" : "") + '">' + count(n) + "</span>" +
+      "</button></li>";
   }
-  var mvtSelect = SE.$("#mvt-select");
-  var cebSelect = SE.$("#ceb-select");
-  fill(mvtSelect, mouvements, function (m) { return m.short || m.name; });
-  fill(cebSelect, cebs, function (c) { return c.name; });
+  function grid(sel, groups, byCategory) {
+    var blocks;
+    if (byCategory) {
+      var cats = [];
+      groups.forEach(function (g) { var c = g.category || "Autres"; if (cats.indexOf(c) < 0) cats.push(c); });
+      blocks = cats.map(function (c) {
+        return { title: c, items: groups.filter(function (g) { return (g.category || "Autres") === c; }) };
+      });
+    } else {
+      blocks = [{ title: null, items: groups }];
+    }
+    SE.render(sel, blocks.map(function (bl) {
+      return '<div class="tiles-group">' + (bl.title ? '<h3 class="tiles-group__title">' + SE.esc(bl.title) + "</h3>" : "") +
+        '<ul class="group-tiles">' + bl.items.map(function (g) { return tile(g, byCategory ? null : g.quartier); }).join("") + "</ul></div>";
+    }).join(""));
+  }
+  function firstWithNews(groups) {
+    var g = groups.filter(function (x) { return itemsOf(x.id).length; })[0] || groups[0];
+    return g ? g.id : null;
+  }
+  function has(groups, id) { return groups.some(function (g) { return g.id === id; }); }
 
-  /* Lien d'un groupe précis (?groupe=…) : on le sélectionne et on descend jusqu'à sa rubrique */
+  grid("#mvt-tiles", mouvements, true);
+  grid("#ceb-tiles", cebs, false);
+
+  function select(box, id, paint) {
+    SE.$$(".group-tile", SE.$(box)).forEach(function (bt) {
+      bt.setAttribute("aria-pressed", bt.getAttribute("data-group") === id ? "true" : "false");
+    });
+    paint(id);
+  }
+
+  /* Lien d'un groupe précis (?groupe=…) : on le présente et on descend jusqu'à sa rubrique */
   var asked = SE.param("groupe");
   var target = null;
+  var mvtId = firstWithNews(mouvements);
+  var cebId = firstWithNews(cebs);
   if (asked === "paroisse") target = "paroisse";
-  else if (SE.$('option[value="' + asked + '"]', mvtSelect)) { mvtSelect.value = asked; target = "mouvements"; }
-  else if (SE.$('option[value="' + asked + '"]', cebSelect)) { cebSelect.value = asked; target = "ceb"; }
+  else if (has(mouvements, asked)) { mvtId = asked; target = "mouvements"; }
+  else if (has(cebs, asked)) { cebId = asked; target = "ceb"; }
 
-  paintMvt(mvtSelect.value);
-  paintCeb(cebSelect.value);
+  if (mvtId) select("#mvt-tiles", mvtId, paintMvt);
+  if (cebId) select("#ceb-tiles", cebId, paintCeb);
 
-  mvtSelect.addEventListener("change", function () { paintMvt(mvtSelect.value); });
-  cebSelect.addEventListener("change", function () { paintCeb(cebSelect.value); });
+  /* Un toucher sur une carte affiche sa fiche juste en dessous de la grille */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  [["#mvt-tiles", "#mvt-info", paintMvt], ["#ceb-tiles", "#ceb-info", paintCeb]].forEach(function (cfg) {
+    SE.$(cfg[0]).addEventListener("click", function (e) {
+      var bt = e.target.closest(".group-tile");
+      if (!bt) return;
+      select(cfg[0], bt.getAttribute("data-group"), cfg[2]);
+      var info = SE.$(cfg[1]);
+      info.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      info.focus({ preventScroll: true });
+    });
+  });
 
   if (target && !window.location.hash) {
     var el = document.getElementById(target);
