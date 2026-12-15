@@ -16,10 +16,10 @@ window.SE = window.SE || {};
   /* Logo : arche, croix et Visitation stylisée, aux couleurs du site */
   SE.art.mark = function () {
     return '<svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
-      '<path d="M8 46V20a16 16 0 0 1 32 0v26z" fill="#1F4A35"/>' +
-      '<path d="M12 46V21a12 12 0 0 1 24 0v25" fill="none" stroke="#E5C98E" stroke-width="1"/>' +
-      '<path d="M24 12v20M18 18h12" stroke="#E5C98E" stroke-width="2.4" stroke-linecap="round"/>' +
-      '<path d="M17 38c2.5-3 4.5-3.5 7-3.5s4.5.5 7 3.5" fill="none" stroke="#B8862B" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M8 46V20a16 16 0 0 1 32 0v26z" fill="#1E3276"/>' +
+      '<path d="M12 46V21a12 12 0 0 1 24 0v25" fill="none" stroke="#FCD97A" stroke-width="1"/>' +
+      '<path d="M24 12v20M18 18h12" stroke="#FCD97A" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M17 38c2.5-3 4.5-3.5 7-3.5s4.5.5 7 3.5" fill="none" stroke="#E09A16" stroke-width="1.6" stroke-linecap="round"/>' +
       "</svg>";
   };
 

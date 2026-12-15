@@ -2,6 +2,9 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
+const root = path.resolve(__dirname, "..");
 const { loadSite } = require("./helpers");
 
 const { SE } = loadSite([
@@ -132,4 +135,35 @@ test("Le menu mène aux Annonces et à la Vie paroissiale (mouvements, groupes d
 test("Chaque annonce a un thème connu et chaque mouvement un emblème", () => {
   for (const a of C.annonces.items) assert.ok(C.annonces.themes.includes(a.theme), a.id + " : thème inconnu");
   for (const m of C.mouvements) assert.ok(m.emblem, m.id + " : emblème manquant");
+});
+
+test("Le thème de l'année paroissiale est affiché sur l'accueil avec sa référence", () => {
+  const theme = C.site.yearTheme;
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.ok(theme.text && theme.ref);
+  assert.ok(home.includes(theme.text), "texte du thème absent de l'accueil");
+  assert.ok(home.includes(theme.ref), "référence du thème absente de l'accueil");
+});
+
+test("Chaque famille de groupes a un bandeau cliquable relié à son tableau", () => {
+  const html = fs.readFileSync(path.join(root, "mouvements.html"), "utf8");
+  const ids = [...html.matchAll(/aria-expanded="false" aria-controls="(f-[\w-]+)"/g)].map((m) => m[1]);
+  assert.ok(ids.length >= 5, "familles trouvées : " + ids.length);
+  ids.forEach((id) => assert.ok(html.includes('id="' + id + '"'), id));
+});
+
+test("Administration : la fiche d'une CEB modifiée s'affiche, un champ vide reste à confirmer", () => {
+  const data = { annonces: [], cebs: { "ceb-exemple-1": { quartier: "Quartier test", meeting: "" } } };
+  const c = SE.proto.view("ceb", C.ceb, data).find((x) => x.id === "ceb-exemple-1");
+  assert.equal(c.quartier, "Quartier test");
+  assert.equal(c.meeting, null);
+  assert.equal(C.ceb[0].quartier, null, "le contenu d'origine est intact");
+});
+
+test("Administration : six espaces séparés, la boutique n'est ouverte qu'au curé et à la boutique", () => {
+  const html = fs.readFileSync(path.join(root, "responsables.html"), "utf8");
+  const spaces = [...html.matchAll(/data-space="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(spaces, ["cure", "secretariat", "boutique", "mouvement", "priere", "ceb"]);
+  const js = fs.readFileSync(path.join(root, "assets/js/pages/responsables.js"), "utf8");
+  assert.equal((js.match(/\["bou",/g) || []).length, 2);
 });

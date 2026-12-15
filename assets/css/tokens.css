@@ -1,41 +1,44 @@
 /* ==========================================================================
-   Design tokens — direction « le Missel »
-   Inspirée des livres liturgiques : encre noire sur papier blanc, rubriques
-   en rouge, filets d'or, et une couleur qui suit le temps liturgique.
+   Design tokens — direction « Lumière de la Visitation »
+   Fond crème, bleu marial, or, et une couleur principale qui suit le temps
+   liturgique (violet pendant l'Avent et le Carême, vert au temps ordinaire…).
+   Arrondis généreux : 12 px (boutons), 16 px (cartes), 24 px (grands cadres).
    ========================================================================== */
 :root {
   /* Papier et encre */
-  --paper: #FCFBF8;
-  --paper-2: #F3F2ED;
-  --paper-3: #E9E7E0;
-  --ink: #1F1D1A;
-  --ink-2: #47433D;
-  --ink-3: #69645C;
-  --line: #E1DED6;
-  --line-strong: #C9C4B8;
+  --paper: #FFFDF9;
+  --paper-2: #FEF8EA;
+  --paper-3: #F8EDD3;
+  --ink: #1E2540;
+  --ink-2: #414862;
+  --ink-3: #5F667E;
+  --line: #F0E2C4;
+  --line-strong: #DCC898;
   --white: #FFFFFF;
 
-  /* Rubrique : le rouge des livres liturgiques (repères, liens) */
-  --rubric: #A3241B;
-  --rubric-dark: #7E1B14;
+  /* Repères (rubriques, catégories) : or foncé, lisible sur fond clair */
+  --rubric: #9A4A06;
+  --rubric-dark: #78350F;
+  --error: #B42318;
+  --ok: #04694D;
 
-  /* Vert institutionnel (en-tête, pied de page) */
-  --green-950: #10241A;
-  --green-900: #173527;
-  --green-800: #1F4A35;
-  --green-700: #2B6045;
-  --green-100: #E6EEE8;
-  --on-green: #DCE6DF;
-  --on-green-2: #A9BDB0;
+  /* Bleu marial (titres, bandeaux, pied de page) */
+  --marian: #1E3A8A;
+  --marian-950: #15235A;
+  --marian-900: #1E3276;
+  --on-dark: #E4E8F8;
+  --on-dark-2: #B9C2E4;
 
-  /* Or de la Visitation : filets fins uniquement */
-  --gold: #B8862B;
-  --gold-soft: #E5C98E;
+  /* Or */
+  --gold: #E09A16;
+  --gold-soft: #FCD97A;
+  --gold-line: rgba(224, 154, 22, 0.42);
 
   /* Couleur du temps liturgique (par défaut : temps ordinaire) */
-  --season: #2E6B47;
-  --season-soft: #E5EFE8;
-  --season-on-dark: #9FD1B0;
+  --season: #047857;
+  --season-2: #0A7F5E;
+  --season-soft: #E7F6EF;
+  --season-on-dark: #8CE3C1;
 
   /* Typographie */
   --font-text: "Literata", Georgia, "Times New Roman", serif;
@@ -66,14 +69,15 @@
   --container-narrow: 720px;
   --measure: 66ch;
 
-  /* Formes : arrondis faibles et hiérarchisés */
-  --radius-sm: 4px;
-  --radius: 6px;
-  --radius-lg: 10px;
+  /* Formes */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(31, 29, 26, 0.06);
-  --shadow: 0 6px 20px -10px rgba(31, 29, 26, 0.25);
-  --shadow-lg: 0 24px 48px -24px rgba(31, 29, 26, 0.35);
+  --shadow-sm: 0 2px 8px -2px rgba(30, 50, 118, 0.10);
+  --shadow: 0 12px 32px -12px rgba(154, 74, 6, 0.22), 0 4px 14px -4px rgba(30, 50, 118, 0.10);
+  --shadow-lg: 0 24px 48px -16px rgba(154, 74, 6, 0.28), 0 8px 24px -8px rgba(30, 50, 118, 0.16);
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --header-h: 64px;
@@ -81,13 +85,13 @@
 
 /* Couleurs liturgiques */
 [data-season="avent"], [data-season="careme"] {
-  --season: #5B2D6E; --season-soft: #EFE8F2; --season-on-dark: #CDB4DA;
+  --season: #7E22CE; --season-2: #9333EA; --season-soft: #F7EFFF; --season-on-dark: #DDB8FF;
 }
 [data-season="noel"], [data-season="pascal"] {
-  --season: #A87A22; --season-soft: #F6EFE0; --season-on-dark: #E5C98E;
+  --season: #A04A08; --season-2: #B45309; --season-soft: #FFF5DF; --season-on-dark: #FCD97A;
 }
 [data-season="semaine-sainte"], [data-season="pentecote"] {
-  --season: #A3241B; --season-soft: #F6E6E4; --season-on-dark: #F0A99F;
+  --season: #B42318; --season-2: #C8321F; --season-soft: #FDECEA; --season-on-dark: #FFB9B0;
 }
 
 @media (max-width: 759px) {

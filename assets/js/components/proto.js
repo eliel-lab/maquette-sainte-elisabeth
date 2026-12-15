@@ -14,7 +14,7 @@
   var SESSION = "se-prototype-session";
 
   function empty() {
-    return { annonces: [], presentations: {}, horaires: {}, slots: null, absences: null, news: [], products: {}, log: [] };
+    return { annonces: [], presentations: {}, cebs: {}, horaires: {}, slots: null, absences: null, news: [], products: {}, log: [] };
   }
   function read() {
     try {
@@ -70,6 +70,11 @@
         if (o && o.price != null && !p.freeAmount) p.price = o.price;
         return p;
       });
+    } else if (key === "ceb") {
+      out.forEach(function (c) {
+        var o = (d.cebs || {})[c.id];
+        if (o) { c.quartier = o.quartier || null; c.meeting = o.meeting || null; }
+      });
     } else if (key === "mouvements") {
       out.forEach(function (m) { if (d.presentations[m.id]) m.presentation = d.presentations[m.id]; });
     }
@@ -99,7 +104,7 @@
       var d = read();
       var item = {
         id: uid("proto"), kind: "proto", status: direct ? "published" : "pending",
-        date: a.date, group: a.group, title: String(a.title).slice(0, 140), text: String(a.text).slice(0, 1500)
+        date: a.date, group: a.group, theme: a.theme || null, title: String(a.title).slice(0, 140), text: String(a.text).slice(0, 1500)
       };
       d.annonces.unshift(item);
       save(d, who, (direct ? "Annonce publiée : " : "Annonce proposée : ") + item.title);
@@ -121,6 +126,12 @@
       if (text) d.presentations[groupId] = String(text).slice(0, 1500);
       else delete d.presentations[groupId];
       save(d, who, "Présentation modifiée : " + SE.groupLabel(groupId));
+    },
+
+    setCeb: function (id, fiche, who) {
+      var d = read();
+      d.cebs[id] = { quartier: String(fiche.quartier || "").slice(0, 80), meeting: String(fiche.meeting || "").slice(0, 80) };
+      save(d, who, "Fiche modifiée : " + SE.groupLabel(id));
     },
 
     setHoraires: function (groupId, times, who) {

@@ -45,7 +45,7 @@ const partials = {
       '<meta property="og:image" content="' + SHARE_IMAGE + '">',
       '<meta property="og:image:alt" content="La Visitation : sainte Élisabeth embrasse la Vierge Marie (M. Albertinelli, 1503)">',
       '<meta name="twitter:card" content="summary_large_image">',
-      '<meta name="theme-color" content="#173527">',
+      '<meta name="theme-color" content="#1E3276">',
       '<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">',
       /* Polices hébergées sur le site (voir assets/fonts/) */
       '<link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>',
@@ -79,7 +79,8 @@ const partials = {
       "assets/js/content/site.js",
       "assets/js/content/parole.js",
       "assets/js/components/layout.js",
-      "assets/js/components/notify.js"
+      "assets/js/components/notify.js",
+      "assets/js/components/motion.js"
     ].map((src) => '<script src="' + src + '"></script>').join("\n  ");
   }
 };

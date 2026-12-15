@@ -23,20 +23,33 @@ body {
   font-optical-sizing: auto;
 }
 
+/* Fond : crème, avec de légers halos d'or et de la couleur liturgique */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 42rem at 88% -6%, rgba(252, 217, 122, 0.42), transparent 70%),
+    radial-gradient(52rem 40rem at -8% 38%, var(--season-soft), transparent 70%),
+    radial-gradient(56rem 40rem at 104% 92%, rgba(252, 217, 122, 0.30), transparent 70%);
+}
+
 img, svg, video, iframe { display: block; max-width: 100%; }
 img { height: auto; }
 svg.icon { width: 1.15em; height: 1.15em; flex: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
-a { color: var(--rubric); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-a:hover { color: var(--rubric-dark); text-decoration-thickness: 2px; }
+a { color: var(--season); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--marian); text-decoration-thickness: 2px; }
 
 h1, h2, h3, h4 {
   font-family: var(--font-text);
   font-weight: 600;
   line-height: 1.15;
-  color: var(--ink);
+  color: var(--marian);
   margin: 0 0 var(--space-4);
   letter-spacing: -0.012em;
   text-wrap: balance;
@@ -44,7 +57,7 @@ h1, h2, h3, h4 {
 h1 { font-size: var(--fs-3xl); line-height: 1.06; letter-spacing: -0.02em; }
 h2 { font-size: var(--fs-2xl); line-height: 1.1; }
 h3 { font-size: var(--fs-lg); line-height: 1.25; }
-h4 { font-size: var(--fs-base); font-family: var(--font-ui); font-weight: 700; letter-spacing: 0; }
+h4 { color: var(--ink); font-size: var(--fs-base); font-family: var(--font-ui); font-weight: 700; letter-spacing: 0; }
 p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 ul, ol { margin: 0 0 var(--space-4); padding-left: 1.2rem; }
 strong, b { font-weight: 600; }
@@ -52,7 +65,7 @@ strong, b { font-weight: 600; }
 :focus-visible {
   outline: 3px solid var(--season);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
 }
 
 ::selection { background: var(--season-soft); color: var(--ink); }
@@ -87,8 +100,8 @@ strong, b { font-weight: 600; }
 
 .section { padding-block: var(--space-9); position: relative; }
 .section--tight { padding-block: var(--space-8); }
-.section--ivory2, .section--beige { background: var(--paper-2); }
-.section--green { background: var(--green-900); color: var(--on-green); }
+.section--ivory2, .section--beige { background: linear-gradient(180deg, rgba(254, 243, 214, 0.75), rgba(254, 246, 224, 0.35)); }
+.section--green { background: linear-gradient(90deg, var(--marian-950), var(--marian-900) 55%, var(--season)); color: var(--on-dark); }
 .section--green h2, .section--green h3 { color: var(--paper); }
 .section--green a { color: var(--gold-soft); }
 
@@ -102,7 +115,7 @@ strong, b { font-weight: 600; }
 @media (min-width: 860px) { .section-head--split { grid-template-columns: 1fr auto; } }
 .section-head h2 { margin: 0; }
 .section-head p { margin: 0; color: var(--ink-2); font-size: var(--fs-md); max-width: var(--measure); }
-.section--green .section-head p { color: var(--on-green); }
+.section--green .section-head p { color: var(--on-dark); }
 
 /* Rubrique : repère en rouge, comme dans un missel (remplace les sur-titres en capitales) */
 .eyebrow, .rubric {

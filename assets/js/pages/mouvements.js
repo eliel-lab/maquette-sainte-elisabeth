@@ -14,7 +14,7 @@
   var ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
   var annonces = SE.proto.view("annonces", SE.content.annonces);
-  var cebs = SE.content.ceb || [];
+  var cebs = SE.proto.view("ceb", SE.content.ceb) || [];
 
   function countCell(id) {
     var n = SE.ui.annoncesOf(annonces, id).length;
@@ -44,12 +44,25 @@
       countCell(c.id) + action(c.id, c.name) + "</tr>";
   }
 
-  function table(id, head, sub, countText, cols, rows) {
+  /* Famille de groupes. Le bandeau entier est un bouton :
+     - fermée : trois groupes au plus, et « Voir les N groupes » ;
+     - ouverte : le tableau complet (mission, rencontres, annonces). */
+  var PREVIEW = 3;
+  function previewItem(x) {
+    return '<li><button type="button" class="ann-group" data-open="' + SE.esc(x.id) + '">' + SE.ui.emblem(x.emblem || "church", true) +
+      '<span class="ann-group__text"><span class="ann-group__name">' + SE.esc(x.short || x.name) + "</span>" +
+      '<span class="ann-group__kind">' + SE.ui.countLabel(SE.ui.annoncesOf(annonces, x.id).length) + "</span></span></button></li>";
+  }
+  function table(id, head, sub, countText, cols, rows, items) {
     return '<section class="gtable-block" data-block aria-labelledby="t-' + id + '">' +
-      '<div class="gtable-block__head"><div><h3 id="t-' + id + '">' + head + "</h3>" +
-      "<p>" + SE.esc(sub) + "</p></div>" +
-      '<span class="gtable-block__count">' + countText + "</span></div>" +
-      '<div class="gtable-wrap"><table class="gtable"><thead><tr>' +
+      '<h3 class="gtable-block__title"><button type="button" class="gtable-block__head gtable-block__toggle" data-family="' + id + '" aria-expanded="false" aria-controls="f-' + id + '">' +
+      '<span class="gtable-block__label"><strong id="t-' + id + '">' + head + "</strong><small>" + SE.esc(sub) + "</small></span>" +
+      '<span class="gtable-block__count">' + countText + "</span>" +
+      '<span class="gtable-block__chevron" aria-hidden="true">' + SE.icon("chevronRight") + "</span></button></h3>" +
+      '<div class="fam-preview"><ul>' + items.slice(0, PREVIEW).map(previewItem).join("") + "</ul>" +
+      '<button type="button" class="btn btn--ghost btn--sm" data-family="' + id + '">' +
+      (items.length > PREVIEW ? "Voir plus : les " + countText : "Voir le détail") + '<span class="visually-hidden"> : ' + SE.esc(sub) + "</span></button></div>" +
+      '<div class="gtable-wrap" id="f-' + id + '" hidden><table class="gtable"><thead><tr>' +
       '<th scope="col"><span class="visually-hidden">Emblème</span></th>' +
       cols.map(function (c) { return '<th scope="col">' + c + "</th>"; }).join("") +
       '<th scope="col"><span class="visually-hidden">Fiche</span></th></tr></thead>' +
@@ -75,12 +88,12 @@
     blocks = blocks.filter(function (b) { return b.items.length; });
     SE.render("#mvt-tables", blocks.map(function (b, i) {
       return table(b.fam.id, '<span class="gtable-block__num">' + ROMAN[i] + ".</span> " + SE.esc(b.fam.title), b.fam.sub,
-        plural(b.items.length, "groupe", "groupes"), MVT_COLS, b.items.map(mvtRow).join(""));
+        plural(b.items.length, "groupe", "groupes"), MVT_COLS, b.items.map(mvtRow).join(""), b.items);
     }).join(""));
 
     /* 2. Groupes de prière */
     SE.render("#priere-tables", table("priere", "Prière et dévotion", "Intercession, dévotion mariale et prière en communauté",
-      plural(prayer.length, "groupe", "groupes"), ["Groupe de prière", "Mission", "Rencontres", "Annonces"], prayer.map(mvtRow).join("")));
+      plural(prayer.length, "groupe", "groupes"), ["Groupe de prière", "Mission", "Rencontres", "Annonces"], prayer.map(mvtRow).join(""), prayer));
 
     /* 3. CEB : un tableau par secteur connu, sinon « Secteur à confirmer » */
     var sectors = [];
@@ -89,11 +102,22 @@
       var items = cebs.filter(function (c) { return (c.secteur || "") === s; });
       return table("secteur-" + i, s ? SE.esc(s) : "Secteur à confirmer",
         s ? "Communautés de ce secteur" : "Le découpage du quartier en secteurs sera indiqué par la paroisse",
-        items.length + " CEB", ["CEB", "Quartier", "Réunion", "Annonces"], items.map(cebRow).join(""));
+        items.length + " CEB", ["CEB", "Quartier", "Réunion", "Annonces"], items.map(cebRow).join(""), items);
     }).join(""));
 
     var main = SE.$("#vie-groupes");
-    SE.ui.bindSearch(SE.$("#vie-search"), main, SE.$("#vie-empty"));
+    var search = SE.$("#vie-search");
+    SE.ui.bindSearch(search, main, SE.$("#vie-empty"));
+
+    function setFamily(block, isOpen) {
+      SE.$(".gtable-block__toggle", block).setAttribute("aria-expanded", String(isOpen));
+      SE.$(".gtable-wrap", block).hidden = !isOpen;
+      SE.$(".fam-preview", block).hidden = isOpen;
+    }
+    /* Pendant une recherche, toutes les familles s'ouvrent pour montrer les résultats */
+    search.addEventListener("input", function () {
+      SE.$$(".gtable-block", main).forEach(function (b) { setFamily(b, !!search.value.trim()); });
+    });
 
     function open(id, opener) {
       var m = list.filter(function (x) { return x.id === id; })[0];
@@ -102,6 +126,14 @@
       else if (c) SE.ui.openGroup(SE.ui.cebFiche(c), annonces, opener);
     }
     main.addEventListener("click", function (e) {
+      var f = e.target.closest("[data-family]");
+      if (f) {
+        var block = f.closest(".gtable-block");
+        var toggle = SE.$(".gtable-block__toggle", block);
+        setFamily(block, toggle.getAttribute("aria-expanded") !== "true");
+        if (f !== toggle) toggle.focus(); /* le bouton « Voir plus » vient de disparaître */
+        return;
+      }
       var b = e.target.closest("[data-open]");
       if (b) open(b.getAttribute("data-open"), b);
     });
@@ -111,8 +143,11 @@
     var id = window.location.hash.slice(1);
     if (id && document.getElementById(id)) {
       window.addEventListener("load", function () {
-        document.getElementById(id).scrollIntoView();
-        if (SE.$('[data-open="' + id + '"]')) open(id, SE.$('[data-open="' + id + '"]'));
+        var target = document.getElementById(id);
+        var row = target.matches("tr") ? target : null;
+        if (row) setFamily(row.closest(".gtable-block"), true);
+        target.scrollIntoView();
+        if (row) open(id, SE.$("[data-open]", row));
       });
     }
   });

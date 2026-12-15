@@ -6,7 +6,7 @@
 
   var data = SE.proto.view("annonces", SE.content.annonces);
   var mouvements = (SE.proto.view("mouvements", SE.content.mouvements) || []).filter(function (m) { return m.id !== "ceb"; });
-  var cebs = SE.content.ceb || [];
+  var cebs = SE.proto.view("ceb", SE.content.ceb) || [];
   var theme = "*";
 
   SE.render("#replay", '<a href="' + SE.esc(data.replay.url) + '" target="_blank" rel="noopener">' +

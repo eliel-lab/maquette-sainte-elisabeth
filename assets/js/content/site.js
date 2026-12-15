@@ -23,6 +23,14 @@ window.SE.content.site = {
     confirmed: true
   },
 
+  /* Thème de l'année paroissiale, affiché sur l'accueil.
+     Transmis par l'équipe du projet le 15/12/2026, à faire valider par la paroisse.
+     Mettre text à null pour revenir à « [INFORMATION À CONFIRMER PAR LA PAROISSE] ». */
+  yearTheme: {
+    text: "Bénis le Seigneur, ô mon âme, n'oublie aucun de ses bienfaits",
+    ref: "Psaume 103, 2"
+  },
+
   /* Coordonnées : publiées sur la page Facebook officielle de la paroisse (consultée le 30/11/2026) */
   contact: {
     address: null,

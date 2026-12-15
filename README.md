@@ -46,7 +46,7 @@ assets/
   js/
     core/                      icons.js (icônes), utils.js (outils + couche d'accès aux données), art.js (illustrations)
     content/                   ★ TOUS LES CONTENUS : site, horaires, paroisse, patronne, mouvements, actualités, galerie
-    components/                layout.js, cards.js, gallery.js, calendar.js
+    components/                layout.js, cards.js, gallery.js, calendar.js, groups.js, motion.js
     pages/                     Un script par page
   img/                         favicon (et futures photos)
 docs/
@@ -147,4 +147,4 @@ HTML5, CSS3 (variables, grilles, `clamp()`), JavaScript natif (ES5+, sans framew
 ## Image de la sainte patronne et palette
 
 - **Image :** Mariotto Albertinelli, *La Visitation* (1503), Galerie des Offices, Florence — **domaine public**, fichier `assets/img/visitation-albertinelli.jpg` issu de [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Albertinelli_-_Visitazione_(nella_predella_Episodi_dell%E2%80%99Infanzia_di_Cristo),_1503,_1890_n.1587_(cropped).jpg). Choisie parce qu'elle montre sainte Élisabeth en robe verte et voile blanc, comme la Visitation utilisée en photo de profil par la page Facebook de la paroisse (œuvre vénitienne non identifiée en haute définition).
-- **Direction « le Missel »** (`assets/css/tokens.css`) : encre noire sur papier blanc, repères en rouge comme les rubriques des livres liturgiques, vert institutionnel, filets d'or. La couleur d'accent suit automatiquement le temps liturgique (`assets/js/core/liturgie.js`, calcul à partir de la date de Pâques) : violet pendant l'Avent et le Carême, or à Noël et au temps pascal, rouge à la Semaine sainte et à la Pentecôte, vert au temps ordinaire.
+- **Direction « Lumière de la Visitation »** (`assets/css/tokens.css`) : fond crème, bleu marial, or, grands cadres arrondis (12, 16 et 24 px) et animations légères (`assets/js/components/motion.js`). La couleur principale suit automatiquement le temps liturgique (`assets/js/core/liturgie.js`, calcul à partir de la date de Pâques) : violet pendant l'Avent et le Carême, or à Noël et au temps pascal, rouge à la Semaine sainte et à la Pentecôte, vert au temps ordinaire.

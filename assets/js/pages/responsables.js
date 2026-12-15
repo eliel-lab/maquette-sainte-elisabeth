@@ -1,10 +1,9 @@
 /* ==========================================================================
    Page « Administration » — PROTOTYPE DE DÉMONSTRATION.
-   Connexion simulée (aucun mot de passe), deux rôles :
-   - secrétariat : tableau de bord, annonces et validation, horaires,
-     prêtres, actualités, boutique, présentations des mouvements ;
-   - responsable d'un mouvement ou d'une CEB : propose des annonces
-     (validées par le secrétariat) et met à jour sa présentation.
+   Connexion simulée (aucun mot de passe). Chaque service a son propre espace
+   et n'y voit que ses rubriques (voir SPACES) : curé, secrétariat, boutique,
+   mouvements, groupes de prière, CEB.
+   Lien direct vers un espace : responsables.html?espace=boutique
    Toutes les données restent dans ce navigateur (voir components/proto.js).
    ========================================================================== */
 (function (SE) {
@@ -14,11 +13,41 @@
   var root = SE.$("#admin");
   var DAYS = ["", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
   var SLOT_TYPES = ["Accueil et rendez-vous", "Confessions", "Accompagnement spirituel"];
-  var session = P.session();
+
+  /* Les espaces, séparés. kind : type de groupe à choisir avant d'entrer. */
+  var SPACES = {
+    cure: { name: "Curé", full: "Curé — administrateur principal", icon: "cross", text: "Voit tous les espaces et le journal complet.",
+      tabs: [["dash", "Tableau de bord"], ["ann", "Annonces"], ["hor", "Horaires"], ["pre", "Prêtres"], ["act", "Actualités"], ["bou", "Boutique"], ["mvt", "Mouvements"]] },
+    secretariat: { name: "Secrétariat", full: "Secrétariat paroissial", icon: "edit", text: "Annonces à valider, horaires, prêtres et actualités.",
+      tabs: [["dash", "Tableau de bord"], ["ann", "Annonces"], ["hor", "Horaires"], ["pre", "Prêtres"], ["act", "Actualités"]] },
+    boutique: { name: "Boutique", full: "Boutique paroissiale", icon: "book", text: "Articles, prix et mise en vente.",
+      tabs: [["bou", "Articles et prix"], ["hist", "Historique"]] },
+    mouvement: { name: "Mouvement", full: "Mouvement", icon: "users", text: "La fiche et les annonces de son mouvement.", kind: "mouvement", pick: "Mon mouvement",
+      tabs: [["grp", "Mon mouvement"], ["hist", "Historique"]] },
+    priere: { name: "Groupe de prière", full: "Groupe de prière", icon: "flame", text: "La fiche et les annonces de son groupe de prière.", kind: "priere", pick: "Mon groupe de prière",
+      tabs: [["grp", "Mon groupe de prière"], ["hist", "Historique"]] },
+    ceb: { name: "CEB", full: "CEB", icon: "church", text: "La fiche et les annonces de sa communauté.", kind: "ceb", pick: "Ma CEB",
+      tabs: [["grp", "Ma CEB"], ["hist", "Historique"]] }
+  };
+
+  function groupsOf(kind) {
+    if (kind === "ceb") return (SE.content.ceb || []).map(function (c) { return { id: c.id, label: c.name }; });
+    return SE.content.mouvements.filter(function (m) {
+      return m.id !== "ceb" && (m.category === "Prière" ? "priere" : "mouvement") === kind;
+    }).map(function (m) { return { id: m.id, label: m.short || m.name }; });
+  }
+  function validSession(s) {
+    if (!s || !SPACES[s.role]) return null;
+    var kind = SPACES[s.role].kind;
+    if (kind && !groupsOf(kind).some(function (g) { return g.id === s.group; })) return null;
+    return s;
+  }
+
+  var session = validSession(P.session());
   var tab = null;
 
   function live(msg) { SE.$("#admin-live").textContent = msg; }
-  function who() { return session.role === "secretariat" ? "Secrétariat" : SE.groupLabel(session.group); }
+  function who() { return SPACES[session.role].kind ? SE.groupLabel(session.group) : SPACES[session.role].name; }
   function opt(value, label, sel) { return '<option value="' + SE.esc(value) + '"' + (sel ? " selected" : "") + ">" + SE.esc(label) + "</option>"; }
   function field(id, label, control, hint) {
     return '<div class="field"><label for="' + id + '">' + label + (hint ? " <small>" + hint + "</small>" : "") + "</label>" + control +
@@ -57,47 +86,54 @@
   }
   var STATUS = { pending: "En attente de validation", published: "Publiée", refused: "Refusée" };
 
-  /* ---------------------------------------------------------------- Connexion */
+  /* ------------------------------------------------- Choix de l'espace */
+  function enter(role, group) {
+    session = { role: role, group: group || null };
+    P.login(session);
+    tab = null;
+    render();
+    var h = SE.$(".admin-bar strong");
+    if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+  }
+
   function renderLogin() {
-    root.innerHTML =
-      '<form class="form card admin-login" id="a-login" novalidate>' +
-      '<h2 class="title-sm">Se connecter <span class="demo-tag">démonstration</span></h2>' +
-      '<fieldset class="field"><legend>Je suis</legend>' +
-      '<label class="radio"><input type="radio" name="role" value="secretariat" checked> Secrétariat paroissial (curé, secrétaire)</label>' +
-      '<label class="radio"><input type="radio" name="role" value="responsable"> Responsable d\'un mouvement ou d\'une CEB</label></fieldset>' +
-      '<div id="a-group-wrap" hidden>' + field("a-group", "Mon groupe", '<select id="a-group" name="a-group" aria-describedby="e-a-group"><option value="">Choisir…</option>' + groupOptions("", false) + "</select>") + "</div>" +
-      '<p class="admin-note">Version officielle : identifiant et mot de passe personnels, code de vérification pour le secrétariat, et droits limités au groupe de chaque responsable.</p>' +
-      '<button type="submit" class="btn btn--primary">Entrer dans l\'administration</button></form>';
+    root.innerHTML = '<h2 class="title-md">Choisissez votre espace <span class="demo-tag">démonstration</span></h2>' +
+      '<p class="admin-note">Chaque service a son administration séparée. Dans la version officielle, chaque personne a son identifiant et son mot de passe, et n\'entre que dans son espace.</p>' +
+      '<ul class="admin-spaces">' + Object.keys(SPACES).map(function (k) {
+        var s = SPACES[k];
+        return '<li><button type="button" class="ann-group" data-space="' + k + '">' + SE.ui.emblem(s.icon) +
+          '<span class="ann-group__text"><span class="ann-group__name">' + s.name + '</span><span class="ann-group__kind">' + s.text + "</span></span></button></li>";
+      }).join("") + "</ul>";
+  }
+
+  /* Espaces de groupe : on choisit d'abord son mouvement, son groupe de prière ou sa CEB */
+  function renderPick(role) {
+    var s = SPACES[role];
+    root.innerHTML = '<form class="form card admin-login" id="a-login" novalidate><h2 class="title-sm">Espace ' + s.name + ' <span class="demo-tag">démonstration</span></h2>' +
+      field("a-group", s.pick, '<select id="a-group" name="a-group" aria-describedby="e-a-group"><option value="">Choisir…</option>' +
+        groupsOf(s.kind).map(function (g) { return opt(g.id, g.label); }).join("") + "</select>") +
+      '<p class="admin-note">Version officielle : ce choix n\'existe pas, chaque responsable arrive directement dans son propre groupe.</p>' +
+      '<div class="btn-row"><button type="submit" class="btn btn--primary">Entrer</button><button type="button" class="btn btn--ghost" data-act="spaces">Tous les espaces</button></div></form>';
     var form = SE.$("#a-login");
-    form.addEventListener("change", function () { SE.$("#a-group-wrap").hidden = form.elements.role.value !== "responsable"; });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var role = form.elements.role.value;
-      if (role === "responsable" && !check(form, [["a-group", SE.$("#a-group").value, "Choisissez votre groupe."]])) return;
-      session = { role: role, group: role === "responsable" ? SE.$("#a-group").value : null };
-      P.login(session);
-      tab = null;
-      render();
-      var h = SE.$(".admin-bar strong");
-      if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+      var g = SE.$("#a-group").value;
+      if (check(form, [["a-group", g, "Choisissez dans la liste."]])) enter(role, g);
     });
+    SE.$("#a-group").focus();
   }
 
   /* -------------------------------------------------------------- Application */
-  function tabs() {
-    return session.role === "secretariat"
-      ? [["dash", "Tableau de bord"], ["ann", "Annonces"], ["hor", "Horaires"], ["pre", "Prêtres"], ["act", "Actualités"], ["bou", "Boutique"], ["mvt", "Mouvements"]]
-      : [["grp", "Mon groupe"], ["hist", "Historique"]];
-  }
+  function tabs() { return SPACES[session.role].tabs; }
 
   function render() {
     if (!session) { renderLogin(); return; }
     var list = tabs();
     if (!tab || !list.some(function (t) { return t[0] === tab; })) tab = list[0][0];
     root.innerHTML =
-      '<div class="admin-bar"><p>Connecté : <strong>' + SE.esc(session.role === "secretariat" ? "Secrétariat paroissial" : "Responsable — " + SE.groupLabel(session.group)) + "</strong></p>" +
-      '<div class="btn-row"><button type="button" class="btn btn--ghost btn--sm" data-act="reset">Effacer les données de démonstration</button>' +
-      '<button type="button" class="btn btn--ghost btn--sm" data-act="logout">Se déconnecter</button></div></div>' +
+      '<div class="admin-bar"><p>Connecté : <strong>' + SE.esc(SPACES[session.role].full + (SPACES[session.role].kind ? " — " + SE.groupLabel(session.group) : "")) + "</strong></p>" +
+      '<div class="btn-row">' + (session.role === "cure" ? '<button type="button" class="btn btn--ghost btn--sm" data-act="reset">Effacer les données de démonstration</button>' : "") +
+      '<button type="button" class="btn btn--ghost btn--sm" data-act="logout">Changer d\'espace</button></div></div>' +
       '<div class="tabs admin-tabs" role="tablist" aria-label="Rubriques de l\'administration">' + list.map(function (t) {
         return '<button type="button" class="tab" role="tab" id="tab-' + t[0] + '" aria-controls="a-panel" aria-selected="' + (t[0] === tab) + '" tabindex="' + (t[0] === tab ? 0 : -1) + '" data-tab="' + t[0] + '">' + t[1] + "</button>";
       }).join("") + "</div>" +
@@ -115,10 +151,17 @@
   root.addEventListener("click", function (e) {
     var t = e.target.closest("[data-tab]");
     if (t) { tab = t.getAttribute("data-tab"); rerender(); SE.$('[data-tab="' + tab + '"]').focus(); return; }
+    var sp = e.target.closest("[data-space]");
+    if (sp) {
+      var role = sp.getAttribute("data-space");
+      if (SPACES[role].kind) renderPick(role); else enter(role);
+      return;
+    }
     var b = e.target.closest("[data-act]");
     if (!b) return;
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id");
-    if (act === "logout") { P.logout(); session = null; render(); live("Vous êtes déconnecté."); SE.$("#a-login input").focus(); }
+    if (act === "logout") { P.logout(); session = null; render(); live("Vous avez quitté cet espace."); SE.$("[data-space]").focus(); }
+    else if (act === "spaces") { renderLogin(); SE.$("[data-space]").focus(); }
     else if (act === "reset") { P.reset(); rerender("Données de démonstration effacées : le site est revenu à son contenu d'origine."); }
     else if (act === "go") { tab = id; rerender(); }
     else if (act === "validate") { P.setAnnonceStatus(id, "published", who()); rerender("Annonce validée et publiée."); }
@@ -153,7 +196,8 @@
       (direct ? field("ann-group", "Pour", '<select id="ann-group" name="ann-group">' + groupOptions("paroisse", true) + "</select>") : "") +
       field("ann-title", "Titre", input("ann-title", "text", "", 'maxlength="140"')) +
       field("ann-text", "Texte", textarea("ann-text", "", 'maxlength="1500" rows="4"')) +
-      field("ann-date", "Date", input("ann-date", "date", SE.toISO(new Date()))) +
+      '<div class="form-row form-row--2">' + field("ann-theme", "Thème", '<select id="ann-theme" name="ann-theme">' + SE.content.annonces.themes.map(function (t) { return opt(t, t, t === SE.ui.THEME_DEFAULT); }).join("") + "</select>") +
+      field("ann-date", "Date", input("ann-date", "date", SE.toISO(new Date()))) + "</div>" +
       (direct ? "" : '<p class="admin-note">Votre annonce sera visible sur le site après validation par le secrétariat.</p>') +
       '<button type="submit" class="btn btn--primary">' + (direct ? "Publier" : "Envoyer au secrétariat") + "</button></form>";
   }
@@ -163,12 +207,12 @@
       e.preventDefault();
       var t = SE.$("#ann-title").value.trim(), x = SE.$("#ann-text").value.trim();
       if (!check(f, [["ann-title", t.length >= 4, "Le titre doit contenir au moins 4 caractères."], ["ann-text", x.length >= 10, "Le texte doit contenir au moins 10 caractères."]])) return;
-      P.addAnnonce({ group: direct ? SE.$("#ann-group").value : session.group, date: SE.$("#ann-date").value || SE.toISO(new Date()), title: t, text: x }, who(), direct);
+      P.addAnnonce({ group: direct ? SE.$("#ann-group").value : session.group, theme: SE.$("#ann-theme").value, date: SE.$("#ann-date").value || SE.toISO(new Date()), title: t, text: x }, who(), direct);
       rerender(direct ? "Annonce publiée sur le site." : "Annonce envoyée au secrétariat pour validation.");
     });
   }
   function annonceRow(a, actions) {
-    return '<li class="admin-row"><div><p class="admin-row__meta">' + SE.esc(SE.groupLabel(a.group)) + " · " + SE.formatDate(a.date) + " · " + STATUS[a.status] + "</p>" +
+    return '<li class="admin-row"><div><p class="admin-row__meta">' + SE.esc(SE.groupLabel(a.group)) + " · " + SE.formatDate(a.date) + (a.theme ? " · " + SE.esc(a.theme) : "") + " · " + STATUS[a.status] + "</p>" +
       "<strong>" + SE.esc(a.title) + "</strong><p>" + SE.esc(a.text) + "</p></div>" +
       '<div class="btn-row">' + actions.map(function (x) {
         return '<button type="button" class="btn btn--' + (x[2] || "ghost") + ' btn--sm" data-act="' + x[0] + '" data-id="' + SE.esc(a.id) + '">' + x[1] + "</button>";
@@ -176,10 +220,29 @@
   }
   function emptyRow(text) { return '<li class="admin-empty">' + text + "</li>"; }
 
-  /* Présentation d'un mouvement */
+  /* Fiche d'une CEB : les champs vides restent « à confirmer » sur le site */
+  function cebEditor(id) {
+    var c = SE.proto.view("ceb", SE.content.ceb).filter(function (x) { return x.id === id; })[0];
+    return '<form class="form card" id="f-ceb" novalidate><h3 class="title-sm">Fiche : ' + SE.esc(c.name) + "</h3>" +
+      '<div class="form-row form-row--2">' + field("c-quartier", "Quartier", input("c-quartier", "text", c.quartier, 'maxlength="80"')) +
+      field("c-meeting", "Jour et heure de réunion", input("c-meeting", "text", c.meeting, 'maxlength="80"')) + "</div>" +
+      '<p class="admin-note">Un champ vide s\'affiche « à confirmer » sur la page Vie paroissiale.</p>' +
+      '<button type="submit" class="btn btn--primary">Enregistrer</button></form>';
+  }
+  function bindCeb() {
+    var f = SE.$("#f-ceb");
+    if (!f) return;
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      P.setCeb(session.group, { quartier: SE.$("#c-quartier").value.trim(), meeting: SE.$("#c-meeting").value.trim() }, who());
+      rerender("Fiche enregistrée.");
+    });
+  }
+
+  /* Présentation d'un mouvement ou d'un groupe de prière */
   function presentationEditor(groupId) {
     var m = SE.proto.view("mouvements", SE.content.mouvements).filter(function (x) { return x.id === groupId; })[0];
-    if (!m) return '<p class="admin-note">Les CEB n\'ont pas encore de fiche de présentation dans la maquette.</p>';
+    if (!m) return cebEditor(groupId);
     return '<form class="form card" id="f-pres" data-group="' + SE.esc(groupId) + '" novalidate><h3 class="title-sm">Présentation : ' + SE.esc(m.short || m.name) + "</h3>" +
       field("pres-text", "Texte affiché sur la page Vie paroissiale", textarea("pres-text", m.presentation, 'maxlength="1500" rows="5"')) +
       '<button type="submit" class="btn btn--primary">Enregistrer</button></form>';
@@ -201,15 +264,17 @@
     dash: function (el) {
       var d = P.data();
       var pending = d.annonces.filter(function (a) { return a.status === "pending"; }).length;
+      var all = session.role === "cure";
+      var log = d.log.filter(function (l) { return all || l.who === who(); });
       el.innerHTML =
         '<ul class="admin-stats">' +
         '<li><strong>' + pending + "</strong><span>annonce" + (pending > 1 ? "s" : "") + ' à valider</span><button type="button" class="link-arrow" data-act="go" data-id="ann">Voir</button></li>' +
         "<li><strong>" + d.annonces.filter(function (a) { return a.status === "published"; }).length + "</strong><span>annonces publiées depuis l'administration</span></li>" +
         "<li><strong>" + d.news.length + "</strong><span>actualités publiées</span></li>" +
         "<li><strong>" + Object.keys(d.horaires).length + "</strong><span>horaires modifiés</span></li></ul>" +
-        '<div class="card"><h3 class="title-sm">Journal des modifications</h3>' +
+        '<div class="card"><h3 class="title-sm">' + (all ? "Journal de tous les espaces" : "Journal du secrétariat") + "</h3>" +
         '<p class="admin-note">La version officielle conserve ce journal sur le serveur : qui a modifié quoi, et quand.</p>' +
-        '<ol class="admin-log">' + (d.log.length ? d.log.map(function (l) {
+        '<ol class="admin-log">' + (log.length ? log.map(function (l) {
           return "<li><time>" + stamp(l.at) + "</time><span><strong>" + SE.esc(l.who) + "</strong> — " + SE.esc(l.what) + "</span></li>";
         }).join("") : emptyRow("Aucune modification pour le moment. Essayez de publier une annonce ou de changer un horaire.")) + "</ol></div>";
     },
@@ -221,7 +286,7 @@
       var others = d.annonces.filter(function (a) { return a.status !== "pending"; });
       el.innerHTML = '<div class="admin-cols">' + annonceForm(true) +
         '<div class="card"><h3 class="title-sm">À valider (' + pending.length + ")</h3>" +
-        '<p class="admin-note">Annonces proposées par les responsables de mouvements et de CEB.</p>' +
+        '<p class="admin-note">Annonces proposées par les mouvements, les groupes de prière et les CEB.</p>' +
         '<ul class="admin-list">' + (pending.length ? pending.map(function (a) {
           return annonceRow(a, [["validate", "Valider et publier", "primary"], ["refuse", "Refuser"]]);
         }).join("") : emptyRow("Aucune annonce en attente.")) + "</ul></div></div>" +
@@ -386,6 +451,7 @@
         '<div class="mt-2">' + presentationEditor(session.group) + "</div>";
       bindAnnonceForm(false);
       bindPresentation();
+      bindCeb();
     },
 
     /* ------------------------------------------- Historique (responsable) */
@@ -397,5 +463,9 @@
     }
   };
 
-  render();
+  /* Lien direct vers un espace : l'adresse l'emporte sur l'espace déjà ouvert */
+  var asked = SE.param("espace");
+  if (SPACES[asked] && !(session && session.role === asked)) {
+    if (SPACES[asked].kind) renderPick(asked); else enter(asked);
+  } else render();
 })(window.SE);
