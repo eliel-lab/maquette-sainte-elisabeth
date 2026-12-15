@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr" class="no-js">
 <head>
-  <!--#include head title="Mouvements et groupes de prière — Paroisse Sainte-Élisabeth (maquette)" description="Mouvements, services et associations de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle." -->
+  <!--#include head title="Vie paroissiale : mouvements, groupes de prière et CEB — Paroisse Sainte-Élisabeth (maquette)" description="Mouvements, groupes de prière et communautés ecclésiales de base (CEB) de la Paroisse Sainte-Élisabeth de Yopougon Ananeraie. Maquette non officielle." -->
 </head>
 <body>
   <!--#include body-start -->
@@ -9,35 +9,69 @@
   <main id="contenu">
     <header class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Mouvements</nav>
-        <h1>Mouvements et groupes de prière</h1>
-        <p>Jeunesse, prière, évangélisation, liturgie et chant : autant de chemins pour vivre sa foi ensemble et servir. Touchez « Détails » pour voir la fiche, le contact et les annonces d'un groupe.</p>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Vie paroissiale</nav>
+        <h1>Vie paroissiale</h1>
+        <p>Mouvements, groupes de prière et communautés ecclésiales de base (CEB) : autant de chemins pour vivre sa foi ensemble et servir. Touchez « Détails » pour voir la fiche, le contact et les annonces d'un groupe.</p>
       </div>
     </header>
 
-    <section class="section">
+    <nav class="subnav" aria-label="Rubriques de la vie paroissiale">
       <div class="container">
-        <div class="notice notice--info mb-6">
-          <span data-icon="info"></span>
-          <div>
-            <p><strong>Comment lire ces fiches ?</strong> Chaque mouvement porte un indicateur :
-              <span class="status status--verified">Présence vérifiée</span> (source fiable),
-              <span class="status status--social">Cité sur Facebook</span> (mentionné par une page de la paroisse),
-              <span class="status status--tbc">À confirmer</span>.</p>
-            <p>Les présentations générales décrivent le mouvement tel qu'il existe dans l'Église ; les informations propres à la paroisse (responsables, horaires, contacts) seront fournies par chaque mouvement.</p>
-          </div>
-        </div>
-        <div class="gtable-tools">
-          <div class="field gtable-search">
-            <label for="mvt-search">Rechercher un mouvement ou un groupe</label>
-            <input type="search" id="mvt-search" placeholder="Ex. : JEC, Légion de Marie, chorale…" autocomplete="off">
-          </div>
-          <p class="gtable-tools__aside">Les communautés de quartier ont leur page : <a class="link-arrow" href="ceb.html">Communautés ecclésiales de base (CEB)</a></p>
-        </div>
-        <div id="mvt-tables" class="gtable-list"></div>
-        <p id="mvt-empty" class="gtable-empty" hidden aria-live="polite"></p>
+        <ul>
+          <li><a href="#mouvements">Mouvements</a></li>
+          <li><a href="#groupes-priere">Groupes de prière</a></li>
+          <li><a href="#ceb">CEB</a></li>
+        </ul>
       </div>
-    </section>
+    </nav>
+
+    <div id="vie-groupes">
+      <section class="section">
+        <div class="container">
+          <div class="notice notice--info mb-6">
+            <span data-icon="info"></span>
+            <div>
+              <p><strong>Comment lire ces fiches ?</strong> Chaque groupe porte un indicateur :
+                <span class="status status--verified">Présence vérifiée</span> (source fiable),
+                <span class="status status--social">Cité sur Facebook</span> (mentionné par une page de la paroisse),
+                <span class="status status--tbc">À confirmer</span>. Les emblèmes sont des symboles choisis pour la maquette, pas les logos officiels des mouvements.</p>
+              <p>Les présentations générales décrivent le mouvement tel qu'il existe dans l'Église ; les informations propres à la paroisse (responsables, horaires, contacts) seront fournies par chaque groupe.</p>
+            </div>
+          </div>
+          <div class="gtable-tools">
+            <div class="field gtable-search">
+              <label for="vie-search">Rechercher un mouvement, un groupe de prière ou une CEB</label>
+              <input type="search" id="vie-search" placeholder="Ex. : JEC, Légion de Marie, chorale, CEB…" autocomplete="off">
+            </div>
+          </div>
+          <p id="vie-empty" class="gtable-empty" hidden aria-live="polite"></p>
+
+          <div class="vie-part" id="mouvements" data-part>
+            <h2>Mouvements</h2>
+            <div id="mvt-tables" class="gtable-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--ivory2" aria-labelledby="priere-title">
+        <div class="container vie-part" id="groupes-priere" data-part>
+          <h2 id="priere-title">Groupes de prière</h2>
+          <div id="priere-tables" class="gtable-list"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="ceb-title">
+        <div class="container vie-part" id="ceb" data-part>
+          <h2 id="ceb-title">Communautés ecclésiales de base (CEB)</h2>
+          <p class="vie-part__intro">Chaque CEB rassemble les fidèles d'un même quartier pour prier, partager l'Évangile et s'entraider.</p>
+          <div class="notice mb-6">
+            <span data-icon="alert"></span>
+            <p><strong>Liste à fournir par la paroisse.</strong> Les noms, quartiers, jours de réunion et responsables des CEB ne sont pas encore connus : les lignes ci-dessous sont des <strong>exemples</strong> qui montrent la présentation prévue. Les CEB seront regroupées par secteur dès que la paroisse aura communiqué la liste.</p>
+          </div>
+          <div id="ceb-tables" class="gtable-list"></div>
+        </div>
+      </section>
+    </div>
 
     <section class="section section--green">
       <div class="container split">

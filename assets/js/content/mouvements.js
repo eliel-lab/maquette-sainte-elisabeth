@@ -6,6 +6,7 @@
    Les présentations générales décrivent le mouvement tel qu'il existe dans l'Église ;
    les éléments propres à la paroisse restent à confirmer. Aucun nom de responsable
    n'est publié sans l'accord des intéressés.
+   emblem : icône symbolique affichée sur le site (ce n'est pas le logo officiel du mouvement).
    ========================================================================== */
 window.SE = window.SE || {};
 window.SE.content = window.SE.content || {};
@@ -13,6 +14,7 @@ window.SE.content = window.SE.content || {};
 window.SE.content.mouvements = [
   {
     id: "colombes",
+    emblem: "dove",
     name: "Service d'évangélisation « Les Colombes »",
     short: "Les Colombes",
     category: "Évangélisation",
@@ -28,6 +30,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "ppj",
+    emblem: "users",
     name: "Pastorale paroissiale des jeunes (PPJ)",
     short: "PPJ",
     category: "Jeunesse",
@@ -43,6 +46,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "jec",
+    emblem: "book",
     name: "Jeunesse Étudiante Chrétienne (JEC)",
     short: "JEC",
     category: "Jeunesse",
@@ -58,6 +62,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "ppa",
+    emblem: "sparkle",
     name: "Pastorale paroissiale des adolescents (PPA)",
     short: "PPA",
     category: "Jeunesse",
@@ -72,6 +77,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "enfance",
+    emblem: "heart",
     name: "Mouvements d'enfants : CVAV, EMC, MEJ",
     short: "CVAV · EMC · MEJ",
     category: "Enfance",
@@ -86,6 +92,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "liturgie-enfants",
+    emblem: "sun",
     name: "Liturgie des enfants",
     short: "Liturgie des enfants",
     category: "Liturgie",
@@ -100,6 +107,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "salve-regina",
+    emblem: "music",
     name: "Chorale Salvé Regina",
     short: "Chorale Salvé Regina",
     category: "Chorales",
@@ -115,6 +123,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "chorales",
+    emblem: "music",
     name: "Autres chorales : Sainte Cécile, Chœur du renouveau…",
     short: "Chorales",
     category: "Chorales",
@@ -129,6 +138,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "philomene",
+    emblem: "flame",
     name: "Les amis de sainte Philomène – Rosaire vivant",
     short: "Amis de sainte Philomène",
     category: "Prière",
@@ -143,6 +153,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "archanges",
+    emblem: "shield",
     name: "Groupe Les Archanges",
     short: "Les Archanges",
     category: "Prière",
@@ -157,6 +168,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "rocher",
+    emblem: "hands",
     name: "Rocher de l'espoir",
     short: "Rocher de l'espoir",
     category: "Communauté",
@@ -171,6 +183,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "ceb",
+    emblem: "church",
     name: "Communautés ecclésiales de base (CEB)",
     short: "CEB",
     category: "Communauté",
@@ -185,6 +198,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "legion",
+    emblem: "rose",
     name: "Légion de Marie",
     short: "Légion de Marie",
     category: "Prière",
@@ -199,6 +213,7 @@ window.SE.content.mouvements = [
   },
   {
     id: "servants",
+    emblem: "chalice",
     name: "Servants de messe",
     short: "Servants de messe",
     category: "Liturgie",

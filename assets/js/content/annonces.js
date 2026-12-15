@@ -2,6 +2,7 @@
    Annonces paroissiales : générales (group "paroisse") ou propres à un
    mouvement ou à une CEB (group = identifiant du mouvement ou de la CEB).
    kind : "real" (publiée par la paroisse, avec source) | "demo" (exemple fictif).
+   theme : l'un des thèmes ci-dessous (classement proposé pour la démonstration).
    La rediffusion renvoie vers la messe retransmise sur la page Facebook
    officielle, où les annonces sont lues en fin de célébration.
    ========================================================================== */
@@ -9,6 +10,8 @@ window.SE = window.SE || {};
 window.SE.content = window.SE.content || {};
 
 window.SE.content.annonces = {
+  themes: ["Liturgie et sacrements", "Prière et spiritualité", "Vie paroissiale", "Jeunesse et formation", "Solidarité", "Fêtes et événements"],
+
   replay: {
     label: "Revoir la dernière messe du dimanche (annonces en fin de célébration)",
     url: "https://www.facebook.com/sainteelisabethyop"
@@ -18,6 +21,7 @@ window.SE.content.annonces = {
     /* --- Annonces réelles (page Facebook officielle) --- */
     {
       id: "a-concert-salve-regina",
+      theme: "Fêtes et événements",
       kind: "real",
       date: "2026-11-10",
       group: "salve-regina",
@@ -27,6 +31,7 @@ window.SE.content.annonces = {
     },
     {
       id: "a-rentree-jec",
+      theme: "Jeunesse et formation",
       kind: "real",
       date: "2026-10-28",
       group: "jec",
@@ -36,6 +41,7 @@ window.SE.content.annonces = {
     },
     {
       id: "a-merci-vicaires",
+      theme: "Vie paroissiale",
       kind: "real",
       date: "2026-09-03",
       group: "paroisse",
@@ -47,6 +53,7 @@ window.SE.content.annonces = {
     /* --- Exemples fictifs : montrent l'usage prévu, à remplacer --- */
     {
       id: "a-demo-retraite-avent",
+      theme: "Prière et spiritualité",
       kind: "demo",
       date: "2026-12-13",
       group: "paroisse",
@@ -55,6 +62,7 @@ window.SE.content.annonces = {
     },
     {
       id: "a-demo-confessions-noel",
+      theme: "Liturgie et sacrements",
       kind: "demo",
       date: "2026-12-13",
       group: "paroisse",
@@ -63,6 +71,7 @@ window.SE.content.annonces = {
     },
     {
       id: "a-demo-colombes",
+      theme: "Prière et spiritualité",
       kind: "demo",
       date: "2026-12-12",
       group: "colombes",
@@ -71,6 +80,7 @@ window.SE.content.annonces = {
     },
     {
       id: "a-demo-ppj",
+      theme: "Jeunesse et formation",
       kind: "demo",
       date: "2026-12-11",
       group: "ppj",
@@ -79,6 +89,7 @@ window.SE.content.annonces = {
     },
     {
       id: "a-demo-ceb-1",
+      theme: "Prière et spiritualité",
       kind: "demo",
       date: "2026-12-10",
       group: "ceb-exemple-1",
@@ -87,6 +98,7 @@ window.SE.content.annonces = {
     },
     {
       id: "a-demo-ceb-2",
+      theme: "Solidarité",
       kind: "demo",
       date: "2026-12-09",
       group: "ceb-exemple-2",
@@ -95,6 +107,7 @@ window.SE.content.annonces = {
     },
     {
       id: "a-demo-legion",
+      theme: "Prière et spiritualité",
       kind: "demo",
       date: "2026-12-08",
       group: "legion",

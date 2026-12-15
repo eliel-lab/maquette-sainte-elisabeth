@@ -11,7 +11,7 @@
       <div class="container">
         <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Annonces</nav>
         <h1>Annonces paroissiales</h1>
-        <p>Les annonces lues à la messe, à relire ou à écouter à tout moment. Le filtre permet de voir aussi celles des mouvements et des CEB.</p>
+        <p>Les annonces lues à la messe, à relire ou à écouter à tout moment, classées par thème. Plus bas, les annonces des mouvements, des groupes de prière et des CEB.</p>
       </div>
     </header>
 
@@ -21,12 +21,38 @@
           <span data-icon="info"></span>
           <p><strong>Rediffusion.</strong> Le bouton « Écouter » lit l'annonce à voix haute. La messe du dimanche, annonces comprises, peut être revue sur la page Facebook officielle. <span id="replay"></span></p>
         </div>
-        <div class="chips" id="ann-filters" role="group" aria-label="Choisir les annonces à afficher"></div>
+        <div class="theme-filter">
+          <p class="theme-filter__label" id="theme-label">Thème des annonces</p>
+          <div class="chips" id="theme-filters" role="group" aria-labelledby="theme-label"></div>
+        </div>
         <div class="section-head">
           <h2 id="ann-title">Annonces de la paroisse</h2>
         </div>
         <div id="ann-list" aria-live="polite"></div>
-        <p class="ann-more">Les annonces de chaque groupe se trouvent aussi dans sa fiche : <a href="mouvements.html">Mouvements et groupes de prière</a> · <a href="ceb.html">CEB</a></p>
+      </div>
+    </section>
+
+    <section class="section section--ivory2" id="groupes" aria-labelledby="groupes-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="groupes-title">Annonces des groupes</h2>
+          <p>Seuls les mouvements, groupes de prière et CEB qui ont publié des annonces<span id="groupes-theme"></span> apparaissent ici. Touchez un groupe pour lire ses annonces.</p>
+        </div>
+        <div class="ann-groups">
+          <div class="ann-groups__part" id="mouvements">
+            <h3>Mouvements</h3>
+            <ul class="ann-groups__list" id="ann-mvt"></ul>
+          </div>
+          <div class="ann-groups__part" id="groupes-priere">
+            <h3>Groupes de prière</h3>
+            <ul class="ann-groups__list" id="ann-priere"></ul>
+          </div>
+          <div class="ann-groups__part" id="ceb">
+            <h3>CEB</h3>
+            <ul class="ann-groups__list" id="ann-ceb"></ul>
+          </div>
+        </div>
+        <p class="ann-more">Tous les groupes, même sans annonce : <a class="link-arrow" href="mouvements.html">Vie paroissiale</a></p>
       </div>
     </section>
   </main>

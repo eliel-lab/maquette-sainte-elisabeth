@@ -54,8 +54,7 @@ window.SE.content.site = {
     { href: "sainte-elisabeth.html", label: "Sainte Élisabeth" },
     { href: "horaires.html", label: "Horaires" },
     { href: "annonces.html", label: "Annonces" },
-    { href: "mouvements.html", label: "Mouvements" },
-    { href: "ceb.html", label: "CEB" },
+    { href: "mouvements.html", label: "Vie paroissiale" },
     { href: "boutique.html", label: "Boutique" },
     { href: "contact.html", label: "Contact" },
     /* more: true = seulement dans le menu mobile et le pied de page */

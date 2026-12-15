@@ -520,7 +520,7 @@
 .gtable-list { display: grid; gap: var(--space-7, 2.5rem); }
 .gtable-block { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
 .gtable-block__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.1rem 1.4rem; background: var(--green-900); color: var(--paper); border-bottom: 3px solid var(--gold); }
-.gtable-block__head h2 { margin: 0; color: var(--paper); font-size: var(--fs-xl, 1.6rem); }
+.gtable-block__head h2, .gtable-block__head h3 { margin: 0; color: var(--paper); font-size: var(--fs-lg); }
 .gtable-block__num { color: var(--gold-soft); }
 .gtable-block__head p { margin: 0.2rem 0 0; color: var(--on-green); font-family: var(--font-ui); font-size: var(--fs-sm); }
 .gtable-block__count { font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 700; color: var(--gold-soft); border: 1px solid rgba(252, 251, 248, 0.3); border-radius: 999px; padding: 0.2rem 0.75rem; }
@@ -529,7 +529,7 @@
 .gtable td { padding: 1rem; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.5; }
 .gtable tbody tr:last-child td { border-bottom: 0; }
 .gtable tbody tr:hover { background: var(--season-soft); }
-.gtable td:first-child { width: 30%; }
+.gtable td:nth-child(2) { width: 30%; }
 .gtable .sigle { display: inline-block; font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; color: var(--rubric); background: var(--paper-2); border-radius: var(--radius-sm); padding: 0.1rem 0.45rem; margin-bottom: 0.3rem; }
 .gtable__name { display: block; font-family: var(--font-ui); font-size: 1.05rem; margin-bottom: 0.35rem; }
 .gtable__count { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-3); white-space: nowrap; }
@@ -543,8 +543,8 @@
   .gtable tr { padding: 1rem 1.1rem; border-bottom: 1px solid var(--line); }
   .gtable tbody tr:last-child { border-bottom: 0; }
   .gtable td { padding: 0.2rem 0; border: 0; }
-  .gtable td:first-child { width: 100%; }
-  .gtable td[data-label]:not(:first-child)::before { content: attr(data-label) " : "; font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 700; color: var(--ink-2); }
+  .gtable td:nth-child(2) { width: auto; }
+  .gtable td[data-label]:not(.gtable__main)::before { content: attr(data-label) " : "; font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 700; color: var(--ink-2); }
   .gtable__action { text-align: left; padding-top: 0.6rem !important; }
   .gtable__action .btn { width: 100%; justify-content: center; min-height: 44px; }
 }
@@ -598,3 +598,35 @@
   .saint-dialog__inner { grid-template-columns: 260px 1fr; }
   .saint-dialog__inner > img { height: 100%; min-height: 360px; }
 }.group-dialog__head .status { background: var(--paper); border-radius: 999px; padding: 0.15rem 0.6rem; }
+
+/* Emblèmes : icône symbolique dans un médaillon (pas un logo officiel) */
+.emblem { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--paper); border: 2px solid var(--gold); color: var(--green-900); box-shadow: 0 0 0 3px var(--paper-2); }
+.emblem svg { width: 26px; height: 26px; stroke-width: 1.8; }
+.emblem--sm { width: 42px; height: 42px; }
+.emblem--sm svg { width: 21px; height: 21px; }
+.gtable__emblem { width: 76px; text-align: center; }
+.group-dialog__head .emblem { float: right; margin: 0 3.2rem 0 1rem; }
+
+/* Vie paroissiale : trois rubriques */
+.vie-part > h2 { margin-bottom: var(--space-5); }
+.vie-part__intro { margin-top: calc(-1 * var(--space-3)); color: var(--ink-2); }
+
+/* Annonces : thèmes et groupes qui ont publié */
+.theme-filter__label { font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 700; color: var(--ink-2); margin: 0 0 0.5rem; }
+.annonce__theme { font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: 600; color: var(--green-700); background: var(--season-soft); border-radius: 999px; padding: 0.05rem 0.6rem; }
+.ann-groups { display: grid; gap: var(--space-6); }
+@media (min-width: 900px) { .ann-groups { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+.ann-groups__part h3 { font-size: var(--fs-lg); margin: 0 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--gold); }
+.ann-groups__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.ann-groups__empty { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-3); padding: 0.5rem 0; }
+.ann-group { width: 100%; display: flex; align-items: center; gap: 0.85rem; padding: 0.75rem 0.9rem; text-align: left; font: inherit; color: var(--ink); background: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius); cursor: pointer; min-height: 64px; }
+.ann-group:hover { border-color: var(--season); box-shadow: inset 0 0 0 1px var(--season); }
+.ann-group:focus-visible { outline: 3px solid var(--season); outline-offset: 2px; }
+.ann-group__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ann-group__name { font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+.ann-group__kind { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-3); }
+.ann-group__count { font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; }
+@media (max-width: 759px) {
+  .gtable td.gtable__emblem { width: auto; text-align: left; float: right; margin-left: 0.75rem; }
+  .group-dialog__head .emblem { display: none; }
+}
