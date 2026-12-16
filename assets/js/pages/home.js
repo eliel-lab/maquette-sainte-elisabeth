@@ -15,10 +15,10 @@
       '<small>Couleur liturgique : ' + SE.esc(SE.season.color) + ' · Parole du jour</small></span><span class="hero__season-arrow" aria-hidden="true">' + SE.icon("arrowRight") + "</span></a>");
   }
 
-  /* Thème de l'année paroissiale */
+  /* Thème de l'année pastorale du diocèse */
   var theme = site.yearTheme;
   SE.render("#year-theme", '<span class="icon-badge" aria-hidden="true">' + SE.icon("book") + "</span>" +
-    '<h2 id="year-theme-title">Thème de l\'année paroissiale</h2>' +
+    '<h2 id="year-theme-title">Thème de l\'année pastorale<small>Diocèse de Yopougon</small></h2>' +
     (theme && theme.text ? "<blockquote>« " + SE.esc(theme.text) + " »<cite>" + SE.esc(theme.ref) + "</cite></blockquote>" : "<p>" + SE.tbc() + "</p>"));
 
   /* Messes du week-end : une carte par jour, une case par messe */

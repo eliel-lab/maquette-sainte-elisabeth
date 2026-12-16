@@ -137,7 +137,7 @@ test("Chaque annonce a un thème connu et chaque mouvement un emblème", () => {
   for (const m of C.mouvements) assert.ok(m.emblem, m.id + " : emblème manquant");
 });
 
-test("Le thème de l'année paroissiale est affiché sur l'accueil avec sa référence", () => {
+test("Le thème de l'année pastorale du diocèse est affiché sur l'accueil avec sa référence", () => {
   const theme = C.site.yearTheme;
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.ok(theme.text && theme.ref);

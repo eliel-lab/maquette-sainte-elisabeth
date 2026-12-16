@@ -47,10 +47,11 @@
 .home-section .section-head { margin-bottom: var(--space-5); }
 .home-section h2 { font-size: var(--fs-xl); }
 
-/* Thème de l'année paroissiale */
+/* Thème de l'année pastorale du diocèse */
 .year-theme { text-align: center; background: linear-gradient(120deg, #FFF3D1, var(--paper) 50%, #FFF3D1); border: 2px solid var(--gold); }
 .year-theme .icon-badge { margin-bottom: var(--space-3); }
 .home-section .year-theme h2 { margin: 0 0 var(--space-3); font-family: var(--font-ui); font-size: var(--fs-base); font-weight: 700; letter-spacing: 0; color: var(--rubric); }
+.year-theme h2 small { display: block; margin-top: 0.15rem; font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); }
 .year-theme blockquote { margin: 0 auto; max-width: 30ch; font-size: var(--fs-2xl); font-style: italic; font-weight: 600; line-height: 1.22; color: var(--marian); text-wrap: balance; }
 .year-theme cite { display: block; margin-top: var(--space-4); font-family: var(--font-ui); font-style: normal; font-weight: 600; font-size: 1rem; color: var(--season); }
 

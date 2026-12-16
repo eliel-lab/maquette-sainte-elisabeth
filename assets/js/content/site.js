@@ -23,8 +23,8 @@ window.SE.content.site = {
     confirmed: true
   },
 
-  /* Thème de l'année paroissiale, affiché sur l'accueil.
-     Transmis par l'équipe du projet le 15/12/2026, à faire valider par la paroisse.
+  /* Thème de l'année pastorale du diocèse, affiché sur l'accueil.
+     Transmis par l'équipe du projet le 15/12/2026, à faire valider par la paroisse ou le diocèse.
      Mettre text à null pour revenir à « [INFORMATION À CONFIRMER PAR LA PAROISSE] ». */
   yearTheme: {
     text: "Bénis le Seigneur, ô mon âme, n'oublie aucun de ses bienfaits",
