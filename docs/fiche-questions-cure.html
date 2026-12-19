@@ -18,7 +18,7 @@
   h2 span { color: #c8922e; margin-right: 6px; }
   table { width: 100%; border-collapse: collapse; break-inside: auto; }
   tr { break-inside: avoid; }
-  td { border-bottom: 1px solid #e3dccd; padding: 5px 4px; vertical-align: top; }
+  td { border-bottom: 1px solid #e3dccd; padding: 4px 4px; vertical-align: top; }
   td.q { width: 48%; }
   td.k { width: 16%; font-size: 8.5pt; color: #4b6a37; }
   td.a { border-bottom: 1px dotted #b8b0a0; }
@@ -26,6 +26,12 @@
   .known { font-size: 8.5pt; color: #6f7a73; font-style: italic; }
   .intro { background: #f6ead2; border-left: 3px solid #c8922e; padding: 6px 9px; font-size: 9.5pt; margin-bottom: 4px; }
   .note { font-size: 8.5pt; color: #6f7a73; margin-top: 10px; border-top: 1px solid #e3dccd; padding-top: 6px; }
+  .grid { table-layout: fixed; margin-bottom: 6px; }
+  .grid th { background: #1a2a17; color: #fbf8f1; font-size: 8.5pt; text-align: left; padding: 4px 6px; }
+  .grid td { border: 1px solid #d8d0bf; padding: 4px 6px; font-size: 9pt; height: 25px; vertical-align: middle; }
+  p.known { margin: 0 0 5px; }
+  .saut { break-before: page; }
+  .lines { break-inside: avoid; }
   .lines div { border-bottom: 1px dotted #b8b0a0; height: 20px; }
 </style>
 </head>
@@ -42,73 +48,139 @@
     </div>
   </header>
 
-  <p class="intro">Les informations déjà publiées par la paroisse (page Facebook officielle) sont rappelées en <i>italique</i> pour simple vérification. Les autres sont à recueillir.</p>
+  <p class="intro">Les informations déjà connues sont rappelées en <i>italique</i> pour simple vérification. Les autres sont à recueillir. <b>Si le temps est court, commencer par la partie 1.</b></p>
 
-  <h2><span>1</span>Validation de la démarche</h2>
+  <h2><span>1</span>L'essentiel</h2>
   <table>
     <tr><td class="q"><span class="box"></span>Accord pour poursuivre le projet de site officiel ?</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Personne référente pour le site (communication / secrétariat)</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Personne référente pour le site (nom, téléphone)</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Accord du diocèse nécessaire ? Qui contacter ?</td><td class="a" colspan="2"></td></tr>
     <tr><td class="q"><span class="box"></span>Autorisation d'utiliser les photos de la page Facebook officielle</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Logo ou armoiries de la paroisse (fichier disponible ?)</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Image de sainte Élisabeth à privilégier (celle du profil Facebook ?)</td><td class="a" colspan="2"></td></tr>
-  </table>
-
-  <h2><span>2</span>Coordonnées</h2>
-  <table>
-    <tr><td class="q"><span class="box"></span>Adresse précise / repère pour la carte (GPS)</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Téléphone du secrétariat</td><td class="k">Publié</td><td class="a"><span class="known">27 23 40 72 80</span></td></tr>
-    <tr><td class="q"><span class="box"></span>E-mail</td><td class="k">Publié</td><td class="a"><span class="known">sainteelisa2000@gmail.com</span></td></tr>
-    <tr><td class="q"><span class="box"></span>Boîte postale</td><td class="k">Publiée</td><td class="a"><span class="known">21 BP 4838 Abidjan 21</span></td></tr>
-    <tr><td class="q"><span class="box"></span>Numéro WhatsApp (à afficher sur le site ?)</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Thème de l'année pastorale du diocèse : texte exact ?</td><td class="k">À vérifier</td><td class="a"><span class="known">« Bénis le Seigneur, ô mon âme, n'oublie aucun de ses bienfaits » (Ps 103, 2)</span></td></tr>
+    <tr><td class="q"><span class="box"></span>Messes du week-end : toujours valables ?</td><td class="k">Publiées</td><td class="a"><span class="known">Sam. 19 h · Dim. 6 h 30, 8 h 30, 10 h 30, 18 h 15</span></td></tr>
     <tr><td class="q"><span class="box"></span>Jours et horaires du secrétariat</td><td class="a" colspan="2"></td></tr>
   </table>
 
-  <h2><span>3</span>Célébrations</h2>
+  <h2><span>2</span>Coordonnées et identité</h2>
   <table>
-    <tr><td class="q"><span class="box"></span>Messes du week-end : toujours valables ?</td><td class="k">Publiées</td><td class="a"><span class="known">Sam. 19 h · Dim. 6 h 30, 8 h 30, 10 h 30, 18 h 15</span></td></tr>
+    <tr><td class="q"><span class="box"></span>Adresse précise, repère pour la carte (GPS)</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Téléphone du secrétariat</td><td class="k">Publié</td><td class="a"><span class="known">27 23 40 72 80</span></td></tr>
+    <tr><td class="q"><span class="box"></span>E-mail</td><td class="k">Publié</td><td class="a"><span class="known">sainteelisa2000@gmail.com</span></td></tr>
+    <tr><td class="q"><span class="box"></span>Boîte postale</td><td class="k">Publiée</td><td class="a"><span class="known">21 BP 4838 Abidjan 21</span></td></tr>
+    <tr><td class="q"><span class="box"></span>Numéro WhatsApp à afficher ?</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Vicariat forain</td><td class="k">À vérifier</td><td class="a"><span class="known">Saint Matthieu (tableau diocésain 2021-2022)</span></td></tr>
+    <tr><td class="q"><span class="box"></span>Logo ou armoiries de la paroisse (fichier disponible ?)</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Image de sainte Élisabeth à privilégier</td><td class="a" colspan="2"></td></tr>
+  </table>
+
+  <h2><span>3</span>Célébrations et sacrements</h2>
+  <table>
     <tr><td class="q"><span class="box"></span>Messes en semaine (jours et heures)</td><td class="a" colspan="2"></td></tr>
     <tr><td class="q"><span class="box"></span>Confessions</td><td class="a" colspan="2"></td></tr>
     <tr><td class="q"><span class="box"></span>Adoration eucharistique</td><td class="a" colspan="2"></td></tr>
     <tr><td class="q"><span class="box"></span>Date de la fête patronale (5 novembre ? Visitation, 31 mai ?)</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Baptêmes, mariages, communions, confirmations : conditions et délais</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Baptême : conditions, documents, délai</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Mariage : conditions, documents, délai</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Catéchèse, communion, confirmation : inscriptions</td><td class="a" colspan="2"></td></tr>
   </table>
 
-  <h2><span>4</span>Équipe pastorale</h2>
+  <h2><span>4</span>Prêtres et équipe pastorale</h2>
   <table>
     <tr><td class="q"><span class="box"></span>Curé modérateur</td><td class="k">Connu</td><td class="a"><span class="known">Père Jacques Assagou</span></td></tr>
-    <tr><td class="q"><span class="box"></span>Vicaires actuels (après septembre 2026)</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Responsables à présenter (conseil pastoral, économique, catéchèse)</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Photos officielles des prêtres (accord pour publication)</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Vicaires actuels (depuis septembre 2026)</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Permanences : jours et heures d'accueil de chaque prêtre</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Afficher aussi les absences des prêtres ?</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Demande de rendez-vous en ligne : souhaitée ? Qui répond ?</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Responsables à présenter (conseil pastoral, conseil économique, catéchèse)</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Photos des prêtres : accord pour publication</td><td class="a" colspan="2"></td></tr>
   </table>
 
   <h2><span>5</span>Histoire de la paroisse</h2>
   <table>
-    <tr><td class="q"><span class="box"></span>Date de fondation / d'érection canonique</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Date de fondation, d'érection canonique</td><td class="a" colspan="2"></td></tr>
     <tr><td class="q"><span class="box"></span>Circonstances de la fondation, premiers lieux de prière</td><td class="a" colspan="2"></td></tr>
     <tr><td class="q"><span class="box"></span>Liste des curés successifs</td><td class="k">Trouvé</td><td class="a"><span class="known">P. Camille N'Drin (2017)</span></td></tr>
     <tr><td class="q"><span class="box"></span>Construction en cours : à présenter sur le site ?</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Personne-ressource / archives (photos anciennes, bulletins)</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Personne-ressource, archives, photos anciennes</td><td class="a" colspan="2"></td></tr>
   </table>
 
-  <h2><span>6</span>Mouvements</h2>
+  <h2><span>6</span>Annonces et contenus du site</h2>
   <table>
-    <tr><td class="q"><span class="box"></span>Liste officielle des mouvements, chorales et services</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>CEB : nombre et noms</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Légion de Marie, servants de messe : présents ?</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Contacts autorisés pour chaque mouvement</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Qui rédige et qui valide les annonces avant publication ?</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Annonces dominicales : qui les transmet, quel jour ?</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Thèmes utiles (célébrations, formation, jeunes, solidarité…)</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Parole du jour et temps liturgique sur le site : d'accord ?</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Publication des noms et photos de fidèles : quelles règles ?</td><td class="a" colspan="2"></td></tr>
   </table>
 
-  <h2><span>7</span>Attentes pour le site</h2>
+  <h2><span>7</span>Boutique, intentions de messe et dons</h2>
   <table>
-    <tr><td class="q"><span class="box"></span>Priorités (horaires, annonces, dons, inscriptions, direct…)</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Qui publiera ? (administrateur, éditeur, responsables de mouvements)</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Nom de domaine souhaité (.ci / .org) — au nom de la paroisse</td><td class="a" colspan="2"></td></tr>
-    <tr><td class="q"><span class="box"></span>Validation par le diocèse nécessaire ?</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>La paroisse souhaite-t-elle une boutique sur le site ?</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Articles vendus et prix réels (liste à fournir)</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Intentions de messe : demande en ligne acceptée ? Offrande indiquée ?</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Dons : à proposer ? Pour quelles causes ?</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Paiement : au secrétariat seulement, ou Mobile Money ?</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Responsable de la boutique</td><td class="a" colspan="2"></td></tr>
+  </table>
+
+  <h2><span>8</span>Administration du site</h2>
+  <p class="known">Qui pourra se connecter ? Chaque service peut avoir son propre espace.</p>
+  <table class="grid">
+    <tr><th style="width:30%">Espace</th><th style="width:14%">Oui / Non</th><th style="width:32%">Responsable</th><th style="width:24%">Téléphone</th></tr>
+    <tr><td>Curé</td><td></td><td></td><td></td></tr>
+    <tr><td>Secrétariat</td><td></td><td></td><td></td></tr>
+    <tr><td>Boutique</td><td></td><td></td><td></td></tr>
+    <tr><td>Mouvements</td><td></td><td></td><td></td></tr>
+    <tr><td>Groupes de prière</td><td></td><td></td><td></td></tr>
+    <tr><td>CEB</td><td></td><td></td><td></td></tr>
+  </table>
+  <table>
+    <tr><td class="q"><span class="box"></span>Nom de domaine souhaité (.ci ou .org), au nom de la paroisse</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Autres priorités ou fonctions attendues</td><td class="a" colspan="2"></td></tr>
+    <tr><td class="q"><span class="box"></span>Date souhaitée de mise en ligne</td><td class="a" colspan="2"></td></tr>
     <tr><td class="q"><span class="box"></span>Prochain rendez-vous</td><td class="a" colspan="2"></td></tr>
   </table>
 
-  <h2><span>8</span>Remarques</h2>
-  <div class="lines"><div></div><div></div><div></div></div>
+  <h2><span>9</span>Remarques</h2>
+  <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+
+  <h2 class="saut"><span>10</span>Mouvements, chorales et groupes de prière</h2>
+  <p class="known">Noms relevés sur les pages Facebook de la paroisse et de ses groupes, sauf ceux marqués « ? ». À confirmer et compléter. Préciser le type : M (mouvement), C (chorale), P (groupe de prière), S (service).</p>
+  <table class="grid">
+    <tr><th style="width:38%">Nom</th><th style="width:7%">Type</th><th style="width:21%">Responsable</th><th style="width:17%">Contact autorisé</th><th style="width:17%">Jour et heure</th></tr>
+    <tr><td>Service d'évangélisation « Les Colombes »</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Pastorale des jeunes (PPJ)</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Jeunesse Étudiante Chrétienne (JEC)</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Pastorale des adolescents (PPA)</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>CVAV, EMC, MEJ (enfants)</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Liturgie des enfants</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Chorale Salvé Regina</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Chorale Sainte Cécile</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Chœur du renouveau</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Les amis de sainte Philomène – Rosaire vivant</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Groupe Les Archanges</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Rocher de l'espoir</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Légion de Marie (présente ?)</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Servants de messe (présents ?)</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2><span>11</span>Communautés ecclésiales de base (CEB)</h2>
+  <p class="known">Nombre total de CEB : ................ &nbsp; Nombre de secteurs : ................</p>
+  <table class="grid">
+    <tr><th style="width:27%">Nom de la CEB</th><th style="width:22%">Secteur / quartier</th><th style="width:19%">Responsable</th><th style="width:17%">Contact autorisé</th><th style="width:15%">Réunion</th></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+  </table>
 
   <p class="note">Maquette de démonstration : https://eliel-lab.github.io/maquette-sainte-elisabeth/ — non officielle, non validée par la paroisse.</p>
 </div>
